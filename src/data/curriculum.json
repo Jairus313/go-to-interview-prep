@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "root": {
+    "id": "dsa",
+    "title": "Data Structures and Algorithms"
+  },
+  "topics": [
+    {
+      "id": "arrays",
+      "title": "Arrays",
+      "details": [
+        {
+          "id": "introduction",
+          "title": "Introduction",
+          "text": "An array stores elements in an ordered, index-based sequence."
+        },
+        {
+          "id": "types",
+          "title": "Types",
+          "text": "Common forms include static arrays, dynamic arrays, and multidimensional arrays."
+        },
+        {
+          "id": "complexity",
+          "title": "Complexity",
+          "text": "Arrays trade flexible insertion for fast indexed access and compact storage."
+        }
+      ],
+      "operations": [
+        {
+          "id": "traversal",
+          "title": "Traversal",
+          "summary": "Visit each element once, usually from the first index to the last.",
+          "code": "def traverse(values):\n\tfor index in range(len(values)):\n\t\tvalue = values[index]\n\t\tvisit(value)",
+          "complexity": "Time: O(n) · Space: O(1)"
+        },
+        {
+          "id": "access",
+          "title": "Access",
+          "summary": "Use an index to read or update an element directly.",
+          "code": "def access(values, index):\n\tif index < 0 or index >= len(values):\n\t\treturn None\n\n\treturn values[index]",
+          "complexity": "Time: O(1)"
+        },
+        {
+          "id": "insert-beginning",
+          "title": "Insert · beginning",
+          "summary": "Make space at index 0, then shift existing elements right.",
+          "code": "size = len(values)\nexpanded = [None] * (size + 1)\n\nfor index in range(size):\n\texpanded[index + 1] = values[index]\n\nexpanded[0] = value\nvalues = expanded",
+          "complexity": "Time: O(n) · Space: O(n)"
+        },
+        {
+          "id": "insert-end",
+          "title": "Insert · end",
+          "summary": "Append a new element after the current final index.",
+          "code": "size = len(values)\nexpanded = [None] * (size + 1)\n\nfor index in range(size):\n\texpanded[index] = values[index]\n\nexpanded[size] = value\nvalues = expanded",
+          "complexity": "Time: O(n) · Space: O(n)"
+        },
+        {
+          "id": "insert-index",
+          "title": "Insert · index",
+          "summary": "Create space at index, shift later values right, then place the new value.",
+          "code": "size = len(values)\nexpanded = [None] * (size + 1)\n\nfor current in range(index):\n\texpanded[current] = values[current]\n\nexpanded[index] = value\n\nfor current in range(index, size):\n\texpanded[current + 1] = values[current]\n\nvalues = expanded",
+          "complexity": "Time: O(n) · Space: O(n)"
+        },
+        {
+          "id": "delete-beginning",
+          "title": "Delete · beginning",
+          "summary": "Remove index 0 and shift every remaining element left.",
+          "code": "size = len(values)\nremaining = [None] * (size - 1)\n\nfor index in range(1, size):\n\tremaining[index - 1] = values[index]\n\nvalues = remaining",
+          "complexity": "Time: O(n) · Space: O(n)"
+        },
+        {
+          "id": "delete-end",
+          "title": "Delete · end",
+          "summary": "Remove the final element without shifting the remaining values.",
+          "code": "size = len(values)\nremaining = [None] * (size - 1)\n\nfor index in range(size - 1):\n\tremaining[index] = values[index]\n\nvalues = remaining",
+          "complexity": "Time: O(n) · Space: O(n)"
+        },
+        {
+          "id": "delete-index",
+          "title": "Delete · index",
+          "summary": "Remove the target element and close the gap by shifting left.",
+          "code": "size = len(values)\nremaining = [None] * (size - 1)\n\nfor current in range(index):\n\tremaining[current] = values[current]\n\nfor current in range(index + 1, size):\n\tremaining[current - 1] = values[current]\n\nvalues = remaining",
+          "complexity": "Time: O(n) · Space: O(n)"
+        },
+        {
+          "id": "searching",
+          "title": "Searching",
+          "summary": "Scan values linearly, or use binary search when the array is sorted.",
+          "code": "for index in range(len(values)):\n\tif values[index] == target:\n\t\treturn index\n\nreturn -1",
+          "complexity": "Linear: O(n) · Binary: O(log n)"
+        },
+        {
+          "id": "updating",
+          "title": "Updating",
+          "summary": "Replace the value at a known index while preserving the array shape.",
+          "code": "def update(values, index, new_value):\n\tif index < 0 or index >= len(values):\n\t\treturn False\n\n\tvalues[index] = new_value\n\treturn True",
+          "complexity": "Time: O(1)"
+        }
+      ]
+    }
+  ]
+}

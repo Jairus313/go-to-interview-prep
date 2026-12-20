@@ -1,10 +1,20 @@
 import { appConfig, applyCssConfig } from "./config/app-config.js";
-import { arrayOperations } from "./data/arrays-content.js";
+import { loadCurriculum } from "./data/curriculum-loader.js";
 import { ConnectorManager } from "./connectors/connector-manager.js";
 import { createOperationList } from "./components/operation-list.js";
+import { renderMindMap } from "./components/mind-map.js";
 import { getAppElements } from "./utils/dom.js";
 
 applyCssConfig();
+
+async function bootstrap() {
+const curriculum = await loadCurriculum();
+const nodesLayer = document.querySelector("#mindMapNodes");
+const rootTitle = document.querySelector(".root-title");
+const primaryTopic = curriculum.topics[0];
+
+renderMindMap(nodesLayer, curriculum);
+rootTitle.textContent = curriculum.root.title;
 
 const elements = getAppElements();
 const {
@@ -19,7 +29,7 @@ const {
 } = elements;
 const connectorManager = new ConnectorManager(elements, appConfig);
 
-createOperationList(operationsLayer, arrayOperations);
+createOperationList(operationsLayer, primaryTopic.operations);
 
 function pinArraysRightEdge() {
   if (!arraysWidget || !arraysNode || !canvas) return;
@@ -118,3 +128,20 @@ window.addEventListener("scroll", () => connectorManager.handleScroll(), { passi
 window.addEventListener("resize", () => connectorManager.handleScroll(), { passive: true });
 window.addEventListener("load", () => connectorManager.update());
 connectorManager.update();
+}
+
+bootstrap().catch((error) => {
+  console.error("Unable to initialize the DSA revision map.", error);
+  const canvas = document.querySelector("#canvas");
+  if (!canvas) return;
+
+  const message = document.createElement("div");
+  message.className = "app-load-error";
+  message.innerHTML = `
+    <strong>Start the app through a local static server</strong>
+    <span>Chrome blocks curriculum.json when this page is opened directly from file://.</span>
+    <code>python3 -m http.server 8000</code>
+    <span>Then open http://localhost:8000/</span>
+  `;
+  canvas.append(message);
+});
