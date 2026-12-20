@@ -27,8 +27,8 @@ body {
 
 .canvas {
   position: relative;
-  width: max(100%, 1100px);
-  min-width: 1100px;
+  width: max(100%, 1600px);
+  min-width: 1600px;
   min-height: calc(100vh - clamp(24px, 4vw, 56px));
   overflow: visible;
   border: 1px solid rgba(112, 157, 202, 0.3);
@@ -285,7 +285,8 @@ body {
 .root-node {
   position: absolute;
   top: 50%;
-  right: 5%;
+  left: 50%;
+  right: auto;
   z-index: 1;
   display: flex;
   min-width: 210px;
@@ -298,7 +299,7 @@ body {
   background: #a9cbed;
   color: #173b61;
   box-shadow: 0 14px 28px rgba(46, 99, 151, 0.2), 0 0 0 7px rgba(117, 171, 222, 0.12);
-  transform: translateY(-50%);
+  transform: translate(-50%, -50%);
   transition: box-shadow 180ms ease, transform 180ms ease;
 }
 
@@ -334,7 +335,7 @@ svg.leader-line path { stroke-linecap: round; }
 
 .root-node:hover {
   box-shadow: 0 17px 34px rgba(46, 99, 151, 0.25), 0 0 0 9px rgba(117, 171, 222, 0.16);
-  transform: translateY(-50%) scale(1.02);
+  transform: translate(-50%, -50%) scale(1.02);
 }
 
 .root-node:focus-visible {

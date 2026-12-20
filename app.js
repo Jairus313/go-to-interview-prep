@@ -55,12 +55,21 @@ function positionOperationCluster() {
   operationsLayer.style.left = `${left}px`;
 }
 
-function positionRootWidget(arraysAnchor) {
-  if (!rootNode || !arraysAnchor || !canvas) return;
+function positionRootWidget() {
+  if (!rootNode || !canvas) return;
   const canvasRect = canvas.getBoundingClientRect();
-  const arraysRect = arraysAnchor.getBoundingClientRect();
-  rootNode.style.left = `${arraysRect.right - canvasRect.left + ROOT_GAP}px`;
+  rootNode.style.left = `${canvasRect.width / 2}px`;
   rootNode.style.right = "auto";
+}
+
+function positionArraysWidget() {
+  if (!rootNode || !arraysWidget || !canvas) return;
+  const canvasRect = canvas.getBoundingClientRect();
+  const rootRect = rootNode.getBoundingClientRect();
+  const arraysRight = rootRect.left - ROOT_GAP;
+  arraysWidget.style.left = "auto";
+  arraysWidget.style.right = `${canvasRect.right - arraysRight}px`;
+  arraysWidget.style.transform = "translateY(-50%)";
 }
 
 function updateLines() {
@@ -71,7 +80,8 @@ function updateLines() {
   const arraysAnchor = arraysWidget?.classList.contains("is-expanded")
     ? arraysWidget
     : arraysNode;
-  positionRootWidget(arraysAnchor);
+  positionRootWidget();
+  positionArraysWidget();
 
   createLine(rootNode, arraysAnchor, {
     startSocket: "left",
@@ -207,7 +217,7 @@ function releaseArraysRightEdge() {
 }
 
 renderArrayOperations();
-arraysNode?.addEventListener("click", () => {
+arraysWidget?.addEventListener("click", () => {
   const isOpen = operationsLayer.classList.toggle("is-visible");
   if (isOpen) pinArraysRightEdge();
   arraysNode.setAttribute("aria-expanded", String(isOpen));

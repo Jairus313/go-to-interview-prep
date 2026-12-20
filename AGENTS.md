@@ -147,6 +147,8 @@ DSA
 - Maintain a consistent visual design language.
 - Let the canvas grow when the viewport is too narrow to preserve widget spacing; use scrolling rather than pushing widgets into each other or clipping them.
 - Reposition the map and its connectors when the viewport changes so content is not clipped at responsive widths.
+- Keep the "Data Structures and Algorithms" root widget centered in the canvas at all viewport sizes.
+- Expand the canvas to the minimum width required by the fixed operation, Arrays, and root spacing before allowing horizontal scrolling.
 
 ### Central Root Widget Styling
 
