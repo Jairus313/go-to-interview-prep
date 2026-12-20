@@ -217,7 +217,7 @@ button {
 .arrays-detail-panel {
   display: grid;
   align-content: start;
-  gap: 5px;
+  gap: 10px;
   flex: 1;
   min-height: 0;
   min-width: 0;
