@@ -1,0 +1,463 @@
+# DSA Interview Prep App — Agent Instructions
+
+## 1. Purpose
+
+Build and maintain an interactive DSA revision website for technical interview preparation.
+
+The application serves as a quick reference for exploring, understanding, visualizing, and revising data structures and algorithms through an interactive mind map.
+
+This is a revision reference, not a learning management system.
+
+## 2. Product Scope
+
+Include:
+
+- Data structures and algorithms.
+- Problem-solving patterns.
+- Conceptual explanations.
+- Pseudocode.
+- Python implementations.
+- Time and space complexity analysis.
+- Interactive visualizations.
+- Interview-oriented examples.
+- Common mistakes and edge cases.
+
+Exclude:
+
+- Progress tracking and progress bars.
+- Completion percentages.
+- Mastery tracking.
+- Solved-problem counters.
+- Revision history and streaks.
+- User accounts and authentication.
+- Personal dashboards.
+- Analytics and telemetry.
+- System design and unrelated modules.
+
+Do not introduce unrelated features unless explicitly requested.
+
+## 3. Canonical Learning Resources
+
+Use these primary curriculum references:
+
+- DSA Roadmap:
+  https://roadmap.sh/datastructures-and-algorithms
+
+- Tech Interview Handbook:
+  https://www.techinterviewhandbook.org/software-engineering-interview-guide/
+
+Maintain a consistent curriculum based on these resources. Write original explanations, implementations, and examples.
+
+Avoid introducing unrelated curricula.
+
+## 4. Curriculum
+
+### Fundamentals
+
+- Big O notation
+- Time complexity
+- Space complexity
+- Recursion
+
+### Data Structures
+
+- Arrays
+- Strings
+- Linked lists
+- Stacks
+- Queues
+- Hash maps
+- Hash sets
+- Trees
+- Binary search trees
+- Heaps and priority queues
+- Tries
+- Graphs
+
+### Algorithms
+
+- Searching
+- Sorting
+- Tree traversal
+- Graph traversal
+- Backtracking
+- Greedy algorithms
+- Dynamic programming
+- Divide and conquer
+
+### Problem-Solving Patterns
+
+- Two pointers
+- Sliding window
+- Fast and slow pointers
+- Prefix sums
+- Binary search
+- Monotonic stack
+- Breadth-first search
+- Depth-first search
+- Topological sorting
+- Union find
+
+Keep the curriculum modular and extensible.
+
+## 5. Interactive Mind Map
+
+The interactive mind map is the primary application interface.
+
+### Node Hierarchy
+
+- The central root topic is DSA and its visible label must read "Data Structures and Algorithms".
+- The root branches into individual DSA topics.
+- Topics branch into types, concepts, and operations.
+- Operations open detailed revision widgets.
+- Support multiple levels of nested branches.
+- Allow branches to expand and collapse independently.
+
+Example:
+
+DSA
+├── Arrays
+│ ├── Introduction
+│ ├── Types
+│ ├── Traversal
+│ ├── Access
+│ ├── Insertion
+│ ├── Deletion
+│ ├── Searching
+│ └── Updating
+└── Linked Lists
+├── Introduction
+├── Types
+├── Traversal
+├── Insertion
+├── Deletion
+├── Searching
+└── Reversal
+
+### Visual Design
+
+- Use organic, curved connectors between nodes.
+- Avoid rigid rectangular flowchart layouts.
+- Use rounded, visually lightweight topic nodes.
+- Maintain a clear visual hierarchy.
+- Provide sufficient spacing between branches.
+- Prevent overlapping nodes where practical.
+- Use subtle expansion and collapse animations.
+- Keep the canvas clean and distraction-free.
+- Maintain a consistent visual design language.
+- Let the canvas grow when the viewport is too narrow to preserve widget spacing; use scrolling rather than pushing widgets into each other or clipping them.
+- Reposition the map and its connectors when the viewport changes so content is not clipped at responsive widths.
+
+### Central Root Widget Styling
+
+- The central root widget must use a solid, darker light-blue background.
+- Do not use gradients on the central root widget or other widgets unless explicitly requested.
+- Use bold, dark text with strong contrast against the widget background.
+- Keep the central root widget visually distinct from the dotted canvas without using excessive decoration.
+
+### Established Canvas Design Rules
+
+- Use a light blue-tinted canvas with a subtle dotted background.
+- Keep the canvas title "DSA topics" at the top-left.
+- Use solid fills for widgets; do not use gradients unless explicitly requested.
+- Use three typography levels: center root text at 16px, branch topic text at 14px, and operation block text at 12px.
+- Keep the center root text bold and dark.
+- The Arrays branch widget should use a darker blue fill than its operation blocks.
+- Arrays operation blocks should use a lighter medium-blue fill and remain readable with dark text.
+- Keep operation blocks compact and arranged in a vertical column on the left side of the canvas.
+- Keep operation blocks separated from each other, the Arrays widget, and their connectors.
+- Maintain a fixed visual gap between the operation column and the Arrays widget across viewport sizes; grow or scroll the canvas instead of changing that gap.
+- Keep the operation column visually separated from the Arrays card by a fixed approximately 90px gap.
+- Keep the Arrays card and the root widget separated by a fixed approximately 90px gap on the main desktop layout.
+- Keep the operation column, Arrays card, and root widget in stable absolute positions when Arrays expands or collapses.
+- When Arrays expands, preserve its right edge so the card grows toward the operation column rather than moving toward the root widget.
+- Keep the visible Arrays fill consistent between collapsed and expanded states; clicking Arrays must not introduce a different widget color.
+- Center-align the "Arrays" label inside both the compact and expanded widget states.
+- Remove unnecessary horizontal shell margins from the expanded Arrays card and keep its content width aligned with the card.
+- Give expanded Arrays detail text a small, consistent left inset for readability while keeping the right edge flush with the card content area.
+- Keep the expanded Arrays card vertically compact with only a small top inset.
+- When Arrays is expanded, show Introduction, Types, and Complexity inside the Arrays widget.
+- Render those sections directly in the expanded Arrays widget; do not create a nested widget or second panel shell.
+- Branch the remaining Arrays operations outward as separate operation blocks.
+
+### Canvas Interactions
+
+Support:
+
+- Dragging individual nodes.
+- Expanding and collapsing branches.
+- Panning across the canvas.
+- Zooming in and out.
+- Resetting the canvas view.
+- Fitting visible nodes into the viewport.
+- Selecting topics and operations.
+
+Connectors must update dynamically when nodes are repositioned.
+
+### Connector Rules
+
+- Use LeaderLine for the root-to-topic connector and use responsive SVG Bézier paths for the shared operation fan when precise curve control is needed.
+- Keep connectors thin and near-black.
+- Use a single subtle curve from the root to Arrays.
+- Connect Arrays to every visible operation block.
+- Add a small arrowhead at each connector destination.
+- Reposition connectors on resize and after branches expand or collapse.
+- Connector paths must terminate at widget edges and must not overlap widget content.
+- Keep the operation fan’s shared hub centered on the left edge of the Arrays card; do not draw a visible trunk outside the card.
+- Use smooth, symmetric SVG Bézier curves from the shared Arrays-edge hub to the operation blocks, with arrowheads at the operation destinations.
+- Preserve connector geometry while widgets remain fixed; allow the canvas to grow or scroll instead of shifting nodes to make room.
+
+## 6. Floating Revision Widgets
+
+Clicking a topic or operation should open a floating revision widget within the canvas.
+
+Widgets must support:
+
+- Free positioning through dragging.
+- Independent internal scrolling.
+- Opening and closing.
+- Minimizing and expanding.
+- Resizing where practical.
+- Bringing selected widgets to the foreground.
+- Opening multiple widgets simultaneously.
+
+Use larger typography for floating revision widgets: 18px titles, 16px body text, 14px code, and 12px section labels.
+
+Use a light blue fill for floating revision widgets so they remain visually distinct from the darker Arrays branch widget.
+
+Widgets must not force navigation away from the mind map.
+
+Use subtle curved connectors or visual indicators to associate widgets with their respective nodes.
+
+Widget scrolling must not unintentionally pan or zoom the underlying canvas.
+
+## 7. Topic Content Structure
+
+Each topic should include relevant sections from:
+
+1. Definition
+2. Intuition
+3. Types
+4. Operations
+5. Use cases
+6. Time complexity
+7. Space complexity
+8. Pseudocode
+9. Python implementation
+10. Step-by-step dry run
+11. Edge cases
+12. Common mistakes
+13. Interview problem examples
+
+Each operation should have an independently accessible explanation.
+
+Prioritize quick revision and conceptual clarity. Avoid unnecessarily long explanations.
+
+## 8. Code and Pseudocode
+
+- Use Python 3 for implementations.
+- Use language-independent pseudocode.
+- Use readable variable and function names.
+- Include syntax highlighting.
+- Preserve indentation and formatting.
+- Provide copy-to-clipboard functionality.
+- Explain important implementation decisions.
+- Handle relevant edge cases.
+- Distinguish brute-force and optimized approaches.
+- Explain time and space complexity accurately.
+- Distinguish average, worst-case, and amortized complexity where applicable.
+
+All implementations must be logically correct and suitable for technical interview preparation.
+
+## 9. Interactive Visualizations
+
+Provide interactive visualizations where they improve conceptual understanding.
+
+Examples:
+
+- Array insertion and deletion.
+- Linked list pointer manipulation.
+- Linked list reversal.
+- Stack push and pop.
+- Queue enqueue and dequeue.
+- Hash map collisions.
+- Sorting algorithms.
+- Binary search.
+- Tree traversal.
+- Graph traversal.
+- Recursion call stacks.
+
+Where appropriate, support:
+
+- Next step.
+- Previous step.
+- Play and pause.
+- Reset.
+- Animation speed controls.
+- Highlighting active elements.
+- Displaying current variable values.
+- Displaying intermediate states.
+- Highlighting corresponding pseudocode lines.
+
+Visualizations must accurately represent the underlying algorithm.
+
+## 10. Initial Implementation
+
+Start with two primary branches.
+
+### Arrays
+
+- Introduction
+- Types
+- Traversal
+- Access
+- Insertion
+  - At beginning
+  - At end
+  - At index
+- Deletion
+  - At beginning
+  - At end
+  - At index
+- Searching
+- Updating
+- Complexity analysis
+
+### Linked Lists
+
+- Introduction
+- Node structure
+- Types
+  - Singly linked list
+  - Doubly linked list
+  - Circular linked list
+- Traversal
+- Insertion
+  - At beginning
+  - At end
+  - At index
+- Deletion
+  - At beginning
+  - At end
+  - At index
+- Searching
+- Updating
+- Reversal
+- Complexity analysis
+
+Establish reusable components and content structures before expanding the curriculum.
+
+## 11. Application Architecture
+
+Build a static, client-side web application.
+
+Requirements:
+
+- Modular architecture.
+- Reusable UI components.
+- Reusable visualization components.
+- Separation of curriculum content from UI logic.
+- Data-driven mind-map generation.
+- Consistent content schemas.
+- Minimal unnecessary dependencies.
+- Responsive layouts.
+- Accessible interactive controls.
+- Maintainable and extensible code.
+
+Adding a new topic should primarily require adding curriculum content rather than rewriting the application architecture.
+
+Do not assume a specific frontend framework. Inspect the existing repository before making technology or architecture decisions.
+
+## 12. State Management
+
+Maintain only temporary UI state required for application interactions.
+
+Examples:
+
+- Expanded and collapsed nodes.
+- Selected topics.
+- Open revision widgets.
+- Widget positions.
+- Canvas zoom and pan.
+- Visualization playback state.
+
+Do not persist learner activity.
+
+Do not introduce cookies, local storage, databases, or external services for tracking users.
+
+The application must remain usable without accounts or persistent storage.
+
+## 13. GitHub Pages Deployment
+
+The application must be compatible with GitHub Pages.
+
+Requirements:
+
+- Generate a static production build.
+- Do not require a backend server.
+- Do not require a database.
+- Do not require server-side rendering.
+- Configure asset paths for repository-based deployment.
+- Ensure all navigation works on static hosting.
+- Use hash-based routing if client-side routing is necessary.
+- Configure GitHub Actions for automated deployment where appropriate.
+- Verify the production build before deployment.
+
+The application should function without paid external services or private API credentials.
+
+## 14. Privacy and Security
+
+The repository is intended to be public.
+
+Do not include:
+
+- Personal information.
+- Developer or learner profiles.
+- Employment information.
+- Personal learning history.
+- Private notes.
+- Credentials or API keys.
+- Authentication tokens.
+- Hardcoded user-specific data.
+
+Do not collect or transmit user activity.
+
+Keep all repository documentation strictly focused on the application and its implementation.
+
+## 15. Engineering Guidelines
+
+- Inspect existing code before making changes.
+- Preserve established project conventions.
+- Prefer simple solutions over unnecessary abstractions.
+- Avoid duplicated logic.
+- Keep components focused and reusable.
+- Separate content, presentation, and interaction logic.
+- Validate algorithm implementations.
+- Handle relevant edge cases.
+- Test canvas and widget interactions.
+- Verify responsive behavior.
+- Ensure the production build succeeds.
+- Avoid unrelated refactoring.
+- Document significant architectural decisions.
+
+## 16. Agent Behavior
+
+- Keep all changes within the application scope.
+- Prioritize revision usability and technical accuracy.
+- Do not introduce features without a clear purpose.
+- Do not invent algorithm behavior or complexity claims.
+- Preserve existing functionality when extending the application.
+- Identify implementation assumptions and limitations.
+- Report verification results accurately.
+- Ask for clarification when requirements materially conflict.
+
+## 17. Core Product Philosophy
+
+Open the website.
+Explore the mind map.
+Select a topic.
+Revise the concept.
+Inspect the implementation.
+Visualize the algorithm.
+
+Keep the experience simple, interactive, fast, and distraction-free.
