@@ -145,6 +145,8 @@ DSA
 - Use subtle expansion and collapse animations.
 - Keep the canvas clean and distraction-free.
 - Maintain a consistent visual design language.
+- Use the downloaded local Roboto font; do not load fonts from a CDN.
+- Use medium-to-extra-bold Roboto weights for visible labels and body text so content remains comfortable to read.
 - Let the canvas grow when the viewport is too narrow to preserve widget spacing; use scrolling rather than pushing widgets into each other or clipping them.
 - Reposition the map and its connectors when the viewport changes so content is not clipped at responsive widths.
 - Keep the "Data Structures and Algorithms" root widget centered in the canvas at all viewport sizes.
@@ -204,6 +206,7 @@ Connectors must update dynamically when nodes are repositioned.
 - Connect Arrays to every visible operation block.
 - Add a small arrowhead at each connector destination.
 - Reposition connectors on resize and after branches expand or collapse.
+- Reposition all connectors during canvas and window scrolling so they remain attached to widget edges.
 - Connector paths must terminate at widget edges and must not overlap widget content.
 - Keep the operation fan’s shared hub centered on the left edge of the Arrays card; do not draw a visible trunk outside the card.
 - Use smooth, symmetric SVG Bézier curves from the shared Arrays-edge hub to the operation blocks, with arrowheads at the operation destinations.
@@ -236,10 +239,14 @@ Use subtle curved connectors or visual indicators to associate widgets with thei
 - Allow only one topic branch to be expanded at a time; selecting a future branch such as Linked Lists must collapse the currently expanded Arrays branch.
 - Keep the operation block's fill and text treatment consistent when it expands.
 - Keep operation blocks at a fixed size; when expanded content exceeds the available area, scroll the operation details internally.
+- Keep collapsed operation blocks compact and centered; expand the clicked block to the wider detail width in place while preserving its right edge.
+- Center the collapsed operation label, then left-align the title, details, and code when the operation is expanded.
+- Give operation blocks enough width for readable code, keep code on one line where possible, and use vertical scrolling for longer snippets instead of wrapping code.
 - Keep the expanded Arrays widget at a fixed size and scroll its detail content internally when needed.
 - Recalculate the operation fan connectors after an operation expands or collapses so arrows terminate at the updated operation edge.
 
 Widget scrolling must not unintentionally pan or zoom the underlying canvas.
+- Contain wheel scrolling inside Arrays and operation widgets so the canvas does not pan when the cursor is over widget content.
 
 ## 7. Topic Content Structure
 
@@ -268,7 +275,9 @@ Prioritize quick revision and conceptual clarity. Avoid unnecessarily long expla
 - Use Python 3 for implementations.
 - Use language-independent pseudocode.
 - Use readable variable and function names.
+- Show the full algorithm in Python snippets; do not replace core array operations with convenience methods such as `insert`, `append`, or `pop`.
 - Include syntax highlighting.
+- Highlight Python snippets locally with readable keyword, built-in, string, number, constant, and comment colors inspired by VS Code.
 - Preserve indentation and formatting.
 - Provide copy-to-clipboard functionality.
 - Explain important implementation decisions.
