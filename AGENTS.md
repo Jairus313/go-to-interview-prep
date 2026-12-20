@@ -109,7 +109,7 @@ The interactive mind map is the primary application interface.
 - The central root topic is DSA and its visible label must read "Data Structures and Algorithms".
 - The root branches into individual DSA topics.
 - Topics branch into types, concepts, and operations.
-- Operations open detailed revision widgets.
+- Operations expand detailed revision content in place.
 - Support multiple levels of nested branches.
 - Allow branches to expand and collapse independently.
 
@@ -211,7 +211,7 @@ Connectors must update dynamically when nodes are repositioned.
 
 ## 6. Floating Revision Widgets
 
-Clicking a topic or operation should open a floating revision widget within the canvas.
+Clicking a topic should open a floating revision widget within the canvas. Clicking an operation should expand that operation block in place.
 
 Widgets must support:
 
@@ -230,6 +230,14 @@ Use a light blue fill for floating revision widgets so they remain visually dist
 Widgets must not force navigation away from the mind map.
 
 Use subtle curved connectors or visual indicators to associate widgets with their respective nodes.
+
+- Operation details must expand directly inside the clicked operation block; do not create a separate floating popup or nested panel for an operation.
+- Allow only one operation block to be expanded at a time; selecting another operation collapses the previously expanded block.
+- Allow only one topic branch to be expanded at a time; selecting a future branch such as Linked Lists must collapse the currently expanded Arrays branch.
+- Keep the operation block's fill and text treatment consistent when it expands.
+- Keep operation blocks at a fixed size; when expanded content exceeds the available area, scroll the operation details internally.
+- Keep the expanded Arrays widget at a fixed size and scroll its detail content internally when needed.
+- Recalculate the operation fan connectors after an operation expands or collapses so arrows terminate at the updated operation edge.
 
 Widget scrolling must not unintentionally pan or zoom the underlying canvas.
 

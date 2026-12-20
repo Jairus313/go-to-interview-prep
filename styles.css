@@ -96,6 +96,7 @@ body {
 
 .arrays-widget.is-expanded {
   gap: 2px;
+  height: 160px;
   min-width: 286px;
   padding: 6px 0 8px;
   border: 1px solid rgba(45, 96, 148, 0.42);
@@ -130,11 +131,15 @@ body {
 }
 
 .arrays-detail-panel {
-  display: contents;
+  display: block;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
   padding: 0;
   border: 0;
   background: transparent;
   box-shadow: none;
+  overflow-y: auto;
 }
 
 .arrays-detail-panel[hidden] { display: none; }
@@ -177,7 +182,13 @@ body {
 .operation-cluster.is-visible { display: grid; }
 
 .operation-node {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0;
+  justify-items: start;
+  height: 32px;
   min-height: 32px;
+  overflow: hidden;
   padding: 8px 10px;
   border: 1px solid rgba(65, 119, 174, 0.4);
   border-radius: 9px;
@@ -187,6 +198,48 @@ body {
   font-weight: 700;
   text-align: left;
   transition: background 160ms ease, transform 160ms ease;
+}
+
+.operation-node.is-expanded {
+  gap: 6px;
+  height: 148px;
+  padding: 10px;
+}
+
+.operation-title,
+.operation-details {
+  display: block;
+  width: 100%;
+}
+
+.operation-details {
+  display: grid;
+  gap: 3px;
+  min-height: 0;
+  overflow-y: auto;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.operation-details[hidden] { display: none; }
+
+.operation-label {
+  margin-top: 4px;
+  color: #3e6f9c;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.operation-details code {
+  display: block;
+  padding-top: 2px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: pre-wrap;
 }
 
 .operation-node:hover {
@@ -209,6 +262,7 @@ body {
 .revision-widget {
   position: absolute;
   width: min(320px, calc(100% - 24px));
+  text-align: left;
   overflow: hidden;
   border: 1px solid rgba(35, 77, 116, 0.5);
   border-radius: 13px;

@@ -121,83 +121,17 @@ function renderArrayOperations() {
   if (!operationsLayer) return;
   const branchedOperations = arrayOperations.filter((operation) => !["introduction", "types", "complexity"].includes(operation.id));
   operationsLayer.innerHTML = branchedOperations.map((operation) => (
-    `<button class="operation-node" type="button" data-operation-id="${operation.id}">${operation.title}</button>`
+    `<button class="operation-node" type="button" data-operation-id="${operation.id}" aria-expanded="false">
+      <strong class="operation-title">${operation.title}</strong>
+      <span class="operation-details" hidden>
+        <span>${operation.summary}</span>
+        <span class="operation-label">Complexity</span>
+        <span>${operation.complexity}</span>
+        <span class="operation-label">Python</span>
+        <code>${operation.code}</code>
+      </span>
+    </button>`
   )).join("");
-}
-
-function bringToFront(widget) {
-  const highest = [...widgetsLayer.querySelectorAll(".revision-widget")]
-    .reduce((max, current) => Math.max(max, Number(current.style.zIndex) || 0), 4);
-  widget.style.zIndex = String(highest + 1);
-}
-
-function makeDraggable(widget, handle) {
-  handle.addEventListener("pointerdown", (event) => {
-    event.preventDefault();
-    bringToFront(widget);
-    const canvasRect = canvas.getBoundingClientRect();
-    const widgetRect = widget.getBoundingClientRect();
-    const offsetX = event.clientX - widgetRect.left;
-    const offsetY = event.clientY - widgetRect.top;
-
-    const move = (moveEvent) => {
-      const left = Math.max(8, Math.min(canvasRect.width - widgetRect.width - 8, moveEvent.clientX - canvasRect.left - offsetX));
-      const top = Math.max(8, Math.min(canvasRect.height - widgetRect.height - 8, moveEvent.clientY - canvasRect.top - offsetY));
-      widget.style.left = `${left}px`;
-      widget.style.top = `${top}px`;
-    };
-    const stop = () => {
-      window.removeEventListener("pointermove", move);
-      window.removeEventListener("pointerup", stop);
-    };
-    window.addEventListener("pointermove", move);
-    window.addEventListener("pointerup", stop);
-  });
-}
-
-function openRevisionWidget(operation, sourceButton) {
-  const existing = widgetsLayer.querySelector(`[data-widget-id="${operation.id}"]`);
-  if (existing) {
-    bringToFront(existing);
-    return;
-  }
-
-  const widget = document.createElement("article");
-  widget.className = "revision-widget";
-  widget.dataset.widgetId = operation.id;
-  widget.innerHTML = `
-    <header class="widget-header">
-      <h2 class="widget-title">${operation.title}</h2>
-      <div class="widget-actions">
-        <button class="widget-action minimize-widget" type="button" aria-label="Minimize ${operation.title}">−</button>
-        <button class="widget-action close-widget" type="button" aria-label="Close ${operation.title}">×</button>
-      </div>
-    </header>
-    <div class="widget-body">
-      <p>${operation.summary}</p>
-      <p class="widget-label">Complexity</p>
-      <p>${operation.complexity}</p>
-      <p class="widget-label">Python</p>
-      <pre class="widget-code">${operation.code}</pre>
-    </div>`;
-  widgetsLayer.append(widget);
-
-  const canvasRect = canvas.getBoundingClientRect();
-  const sourceRect = sourceButton.getBoundingClientRect();
-  const offset = widgetsLayer.querySelectorAll(".revision-widget").length * 18;
-  const left = Math.min(canvasRect.width - widget.offsetWidth - 12, Math.max(12, arraysNode.getBoundingClientRect().right - canvasRect.left + 20 + offset));
-  const top = Math.min(canvasRect.height - widget.offsetHeight - 12, Math.max(72, sourceRect.top - canvasRect.top - 20 + offset));
-  widget.style.left = `${left}px`;
-  widget.style.top = `${top}px`;
-  bringToFront(widget);
-
-  const header = widget.querySelector(".widget-header");
-  makeDraggable(widget, header);
-  header.addEventListener("pointerdown", () => bringToFront(widget));
-  widget.querySelector(".close-widget").addEventListener("click", () => widget.remove());
-  widget.querySelector(".minimize-widget").addEventListener("click", () => {
-    widget.classList.toggle("is-minimized");
-  });
 }
 
 function pinArraysRightEdge() {
@@ -216,8 +150,28 @@ function releaseArraysRightEdge() {
   arraysWidget.style.removeProperty("transform");
 }
 
+function collapseBranch(widget) {
+  if (!widget?.classList.contains("is-expanded")) return;
+  if (widget === arraysWidget) {
+    operationsLayer.classList.remove("is-visible");
+    arraysNode.setAttribute("aria-expanded", "false");
+    arraysWidget.classList.remove("is-expanded");
+    if (arraysDetails) arraysDetails.hidden = true;
+    releaseArraysRightEdge();
+  } else {
+    widget.classList.remove("is-expanded");
+  }
+}
+
+function collapseOtherBranches(activeBranchId) {
+  document.querySelectorAll(".branch-widget.is-expanded").forEach((widget) => {
+    if (widget.dataset.branchId !== activeBranchId) collapseBranch(widget);
+  });
+}
+
 renderArrayOperations();
 arraysWidget?.addEventListener("click", () => {
+  collapseOtherBranches(arraysWidget.dataset.branchId);
   const isOpen = operationsLayer.classList.toggle("is-visible");
   if (isOpen) pinArraysRightEdge();
   arraysNode.setAttribute("aria-expanded", String(isOpen));
@@ -226,11 +180,27 @@ arraysWidget?.addEventListener("click", () => {
   if (!isOpen) releaseArraysRightEdge();
   scheduleLineUpdate();
 });
+canvas?.addEventListener("click", (event) => {
+  const branchTrigger = event.target.closest("[data-branch-id]");
+  if (!branchTrigger) return;
+  collapseOtherBranches(branchTrigger.dataset.branchId);
+  scheduleLineUpdate();
+});
 operationsLayer?.addEventListener("click", (event) => {
   const button = event.target.closest("[data-operation-id]");
   if (!button) return;
-  const operation = arrayOperations.find((item) => item.id === button.dataset.operationId);
-  if (operation) openRevisionWidget(operation, button);
+  operationsLayer.querySelectorAll(".operation-node.is-expanded").forEach((expandedButton) => {
+    if (expandedButton === button) return;
+    expandedButton.classList.remove("is-expanded");
+    expandedButton.setAttribute("aria-expanded", "false");
+    const expandedDetails = expandedButton.querySelector(".operation-details");
+    if (expandedDetails) expandedDetails.hidden = true;
+  });
+  const details = button.querySelector(".operation-details");
+  const isExpanded = button.classList.toggle("is-expanded");
+  button.setAttribute("aria-expanded", String(isExpanded));
+  if (details) details.hidden = !isExpanded;
+  scheduleLineUpdate();
 });
 
 const resizeObserver = new ResizeObserver(() => {
@@ -240,6 +210,8 @@ resizeObserver.observe(canvas);
 resizeObserver.observe(arraysWidget);
 resizeObserver.observe(operationsLayer);
 resizeObserver.observe(rootNode);
-window.addEventListener("resize", () => lines.forEach((line) => line.position()));
+window.addEventListener("resize", () => {
+  lines.forEach((line) => line.position());
+});
 window.addEventListener("load", updateLines);
 updateLines();
