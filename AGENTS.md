@@ -387,6 +387,20 @@ Adding a new topic should primarily require adding curriculum content rather tha
 
 Do not assume a specific frontend framework. Inspect the existing repository before making technology or architecture decisions.
 
+### Established frontend structure
+
+- Keep the static entry point in `index.html` and load the application from `src/app.js` as an ES module.
+- Keep reusable code organized by responsibility under `src/`: `components/`, `config/`, `connectors/`, `data/`, and `utils/`.
+- Keep curriculum data in `src/data/`; do not embed large content collections inside event-handling or connector code.
+- Keep layout, spacing, node dimensions, and connector behavior in `src/config/app-config.js`.
+- Keep DOM lookup helpers, syntax highlighting, and other framework-independent helpers in `src/utils/`.
+- Keep connector creation, positioning, refresh, resize, and scroll behavior in `src/connectors/connector-manager.js`.
+- Keep reusable rendering units in `src/components/` and pass data/configuration into them instead of duplicating markup logic.
+- Keep downloaded fonts and other static assets under `assets/`; do not add CDN font dependencies.
+- Use CSS custom properties in `styles.css` for values supplied by the centralized layout configuration.
+- Do not reintroduce a root-level monolithic `app.js` or duplicate the same logic across modules.
+- Preserve the current interaction contract during refactors: Arrays expands in place, operations expand in place, only one operation is open at a time, and connectors remain attached after resize or scroll.
+
 ## 12. State Management
 
 Maintain only temporary UI state required for application interactions.
