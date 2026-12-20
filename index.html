@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#edf5ff" />
+    <title>DSA Revision Map</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="canvas-shell" aria-label="DSA revision canvas">
+      <div class="canvas" id="canvas" tabindex="0" aria-label="Interactive DSA canvas">
+        <h1 class="canvas-hint">DSA topics</h1>
+        <div class="branch-widget arrays-widget" id="arraysWidget" data-branch-id="arrays">
+          <button class="topic-node arrays-node" id="arraysNode" type="button" aria-label="Arrays topic" aria-expanded="false">Arrays</button>
+          <div class="arrays-detail-panel" id="arraysDetails" hidden>
+            <div class="array-inline-item"><strong>Introduction</strong><span>Ordered, index-based sequence</span></div>
+            <div class="array-inline-item"><strong>Types</strong><span>Static, dynamic, and multidimensional</span></div>
+            <div class="array-inline-item"><strong>Complexity</strong><span>Access O(1) · Search O(n)</span></div>
+          </div>
+        </div>
+        <svg class="connector-layer" id="connectorLayer" aria-hidden="true">
+          <defs>
+            <marker id="operationArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth">
+              <path d="M0,0 L7,3.5 L0,7 Z" />
+            </marker>
+          </defs>
+          <g id="operationConnectors"></g>
+        </svg>
+        <div class="operation-cluster" id="arraysOperations" aria-label="Arrays topics"></div>
+        <div class="widget-layer" id="revisionWidgets" aria-live="polite"></div>
+        <button class="root-node" type="button" aria-label="Data Structures and Algorithms root topic">
+          <span class="root-title">Data Structures and Algorithms</span>
+        </button>
+      </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/leader-line@1.0.7/leader-line.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
