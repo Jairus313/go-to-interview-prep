@@ -186,6 +186,7 @@ DSA
 - When Arrays is expanded, show Introduction, Types, and Complexity inside the Arrays widget.
 - Render those sections directly in the expanded Arrays widget; do not create a nested widget or second panel shell.
 - Branch the remaining Arrays operations outward as separate operation blocks.
+- Keep the vertical spacing between Arrays detail records consistent and controlled by the shared detail-panel styles.
 
 ### Canvas Interactions
 
@@ -246,6 +247,7 @@ Use subtle curved connectors or visual indicators to associate widgets with thei
 - Center the collapsed operation label, then left-align the title, details, and code when the operation is expanded.
 - Give operation blocks enough width for readable code, keep code on one line where possible, and use vertical scrolling for longer snippets instead of wrapping code.
 - Keep the expanded Arrays widget content-sized so its bottom spacing follows the rendered detail text. Scroll its detail content internally only when the available height is constrained.
+- Preserve the order of operation detail fields from `curriculum.json` when rendering the operation block. If `code` appears before `complexity` in the JSON, Python must appear before Complexity in the UI.
 - Recalculate the operation fan connectors after an operation expands or collapses so arrows terminate at the updated operation edge.
 
 Widget scrolling must not unintentionally pan or zoom the underlying canvas.
@@ -404,6 +406,7 @@ Do not assume a specific frontend framework. Inspect the existing repository bef
 - Keep connector creation, positioning, refresh, resize, and scroll behavior in `src/connectors/connector-manager.js`.
 - Keep reusable rendering units in `src/components/` and pass data/configuration into them instead of duplicating markup logic.
 - Keep downloaded fonts and other static assets under `assets/`; do not add CDN font dependencies.
+- When an external CDN script is required, include a verified Subresource Integrity hash and `crossorigin="anonymous"` on the script element.
 - Use CSS custom properties in `styles.css` for values supplied by the centralized layout configuration.
 - Do not reintroduce a root-level monolithic `app.js` or duplicate the same logic across modules.
 - Preserve the current interaction contract during refactors: Arrays expands in place, operations expand in place, only one operation is open at a time, and connectors remain attached after resize or scroll.
