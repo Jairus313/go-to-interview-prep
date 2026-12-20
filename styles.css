@@ -1,5 +1,11 @@
 :root {
   color-scheme: light;
+  --canvas-min-width: 1840px;
+  --operation-column-width: 280px;
+  --operation-column-gap: 10px;
+  --operation-collapsed-width: 160px;
+  --operation-collapsed-height: 32px;
+  --operation-expanded-height: 148px;
   --font-center: 16px;
   --font-branch: 14px;
   --font-operation: 12px;
@@ -10,7 +16,7 @@
 
 @font-face {
   font-family: "Roboto";
-  src: url("./Roboto/Roboto/static/Roboto-Regular.ttf") format("truetype");
+  src: url("./assets/fonts/static/Roboto-Regular.ttf") format("truetype");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -18,7 +24,7 @@
 
 @font-face {
   font-family: "Roboto";
-  src: url("./Roboto/Roboto/static/Roboto-Medium.ttf") format("truetype");
+  src: url("./assets/fonts/static/Roboto-Medium.ttf") format("truetype");
   font-style: normal;
   font-weight: 500;
   font-display: swap;
@@ -26,7 +32,7 @@
 
 @font-face {
   font-family: "Roboto";
-  src: url("./Roboto/Roboto/static/Roboto-SemiBold.ttf") format("truetype");
+  src: url("./assets/fonts/static/Roboto-SemiBold.ttf") format("truetype");
   font-style: normal;
   font-weight: 600;
   font-display: swap;
@@ -34,7 +40,7 @@
 
 @font-face {
   font-family: "Roboto";
-  src: url("./Roboto/Roboto/static/Roboto-Bold.ttf") format("truetype");
+  src: url("./assets/fonts/static/Roboto-Bold.ttf") format("truetype");
   font-style: normal;
   font-weight: 700;
   font-display: swap;
@@ -42,7 +48,7 @@
 
 @font-face {
   font-family: "Roboto";
-  src: url("./Roboto/Roboto/static/Roboto-ExtraBold.ttf") format("truetype");
+  src: url("./assets/fonts/static/Roboto-ExtraBold.ttf") format("truetype");
   font-style: normal;
   font-weight: 800;
   font-display: swap;
@@ -72,8 +78,8 @@ button {
 
 .canvas {
   position: relative;
-  width: max(100%, 1840px);
-  min-width: 1840px;
+  width: max(100%, var(--canvas-min-width));
+  min-width: var(--canvas-min-width);
   min-height: calc(100vh - clamp(24px, 4vw, 56px));
   overflow: visible;
   border: 1px solid rgba(112, 157, 202, 0.3);
@@ -225,9 +231,9 @@ button {
   left: 3%;
   z-index: 2;
   display: none;
-  width: min(22%, 280px);
+  width: min(22%, var(--operation-column-width));
   grid-template-columns: 1fr;
-  gap: 10px;
+  gap: var(--operation-column-gap);
   transform: translateY(-50%);
 }
 
@@ -237,11 +243,11 @@ button {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
   gap: 0;
-  width: 160px;
+  width: var(--operation-collapsed-width);
   justify-items: start;
   justify-self: end;
-  height: 32px;
-  min-height: 32px;
+  height: var(--operation-collapsed-height);
+  min-height: var(--operation-collapsed-height);
   overflow: hidden;
   padding: 8px 10px;
   border: 1px solid rgba(65, 119, 174, 0.4);
@@ -257,7 +263,7 @@ button {
 
 .operation-node.is-expanded {
   gap: 6px;
-  height: 148px;
+  height: var(--operation-expanded-height);
   padding: 10px;
   text-align: left;
   width: 100%;
