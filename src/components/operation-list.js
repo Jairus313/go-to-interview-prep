@@ -1,9 +1,7 @@
-import { arrayDetailIds } from "../data/arrays-content.js";
 import { highlightPython } from "../utils/highlight-python.js";
 
 export function createOperationList(container, operations) {
-  const visibleOperations = operations.filter(({ id }) => !arrayDetailIds.has(id));
-  container.innerHTML = visibleOperations.map((operation) => (
+  container.innerHTML = operations.map((operation) => (
     `<button class="operation-node" type="button" data-operation-id="${operation.id}" aria-expanded="false">
       <strong class="operation-title">${operation.title}</strong>
       <span class="operation-details" hidden>

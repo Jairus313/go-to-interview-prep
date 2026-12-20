@@ -172,6 +172,9 @@ DSA
 - Keep operation blocks separated from each other, the Arrays widget, and their connectors.
 - Maintain a fixed visual gap between the operation column and the Arrays widget across viewport sizes; grow or scroll the canvas instead of changing that gap.
 - Keep the operation column visually separated from the Arrays card by a fixed approximately 90px gap.
+- Keep the expanded Arrays card at a fixed 286px width on desktop; do not let intrinsic text width expand it into the operation column.
+- Allow Arrays detail content to wrap within the card, and size the expanded card to its rendered content instead of imposing a fixed height. Use internal scrolling only when a future viewport or maximum-height constraint requires it.
+- Preserve the operation-column-to-Arrays gap after expansion; operation widgets must never overlap the Arrays card.
 - Keep the Arrays card and the root widget separated by a fixed approximately 90px gap on the main desktop layout.
 - Keep the operation column, Arrays card, and root widget in stable absolute positions when Arrays expands or collapses.
 - When Arrays expands, preserve its right edge so the card grows toward the operation column rather than moving toward the root widget.
@@ -242,7 +245,7 @@ Use subtle curved connectors or visual indicators to associate widgets with thei
 - Keep collapsed operation blocks compact and centered; expand the clicked block to the wider detail width in place while preserving its right edge.
 - Center the collapsed operation label, then left-align the title, details, and code when the operation is expanded.
 - Give operation blocks enough width for readable code, keep code on one line where possible, and use vertical scrolling for longer snippets instead of wrapping code.
-- Keep the expanded Arrays widget at a fixed size and scroll its detail content internally when needed.
+- Keep the expanded Arrays widget content-sized so its bottom spacing follows the rendered detail text. Scroll its detail content internally only when the available height is constrained.
 - Recalculate the operation fan connectors after an operation expands or collapses so arrows terminate at the updated operation edge.
 
 Widget scrolling must not unintentionally pan or zoom the underlying canvas.
@@ -389,9 +392,13 @@ Do not assume a specific frontend framework. Inspect the existing repository bef
 
 ### Established frontend structure
 
-- Keep the static entry point in `index.html` and load the application from `src/app.js` as an ES module.
+- Keep the static entry point in `index.html`; load the modular application from `src/app.js`.
 - Keep reusable code organized by responsibility under `src/`: `components/`, `config/`, `connectors/`, `data/`, and `utils/`.
 - Keep curriculum data in `src/data/`; do not embed large content collections inside event-handling or connector code.
+- Keep `src/data/curriculum.json` as the canonical schema-driven source for root, topics, branch details, and outward operations.
+- Keep Introduction, Types, and Complexity as detail records inside their topic; do not duplicate them as outward operation widgets.
+- Validate curriculum JSON before rendering; adding a topic or operation should require data changes rather than UI rewrites.
+- Keep `src/data/curriculum.json` as the only curriculum source. Do not add fallback, bundled, or second hand-maintained curriculum data.
 - Keep layout, spacing, node dimensions, and connector behavior in `src/config/app-config.js`.
 - Keep DOM lookup helpers, syntax highlighting, and other framework-independent helpers in `src/utils/`.
 - Keep connector creation, positioning, refresh, resize, and scroll behavior in `src/connectors/connector-manager.js`.
@@ -400,6 +407,7 @@ Do not assume a specific frontend framework. Inspect the existing repository bef
 - Use CSS custom properties in `styles.css` for values supplied by the centralized layout configuration.
 - Do not reintroduce a root-level monolithic `app.js` or duplicate the same logic across modules.
 - Preserve the current interaction contract during refactors: Arrays expands in place, operations expand in place, only one operation is open at a time, and connectors remain attached after resize or scroll.
+- Run the app through a local static server during development; direct `file://` loading cannot fetch the canonical JSON in Chrome.
 
 ## 12. State Management
 

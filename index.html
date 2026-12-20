@@ -11,14 +11,7 @@
     <main class="canvas-shell" aria-label="DSA revision canvas">
       <div class="canvas" id="canvas" tabindex="0" aria-label="Interactive DSA canvas">
         <h1 class="canvas-hint">DSA topics</h1>
-        <div class="branch-widget arrays-widget" id="arraysWidget" data-branch-id="arrays">
-          <button class="topic-node arrays-node" id="arraysNode" type="button" aria-label="Arrays topic" aria-expanded="false">Arrays</button>
-          <div class="arrays-detail-panel" id="arraysDetails" hidden>
-            <div class="array-inline-item"><strong>Introduction</strong><span>Ordered, index-based sequence</span></div>
-            <div class="array-inline-item"><strong>Types</strong><span>Static, dynamic, and multidimensional</span></div>
-            <div class="array-inline-item"><strong>Complexity</strong><span>Access O(1) · Search O(n)</span></div>
-          </div>
-        </div>
+        <div id="mindMapNodes"></div>
         <svg class="connector-layer" id="connectorLayer" aria-hidden="true">
           <defs>
             <marker id="operationArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth">
@@ -34,7 +27,11 @@
         </button>
       </div>
     </main>
-    <script src="https://cdn.jsdelivr.net/npm/leader-line@1.0.7/leader-line.min.js"></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/leader-line@1.0.7/leader-line.min.js"
+      integrity="sha384-5yk/4LtMm3TirXw2L8d3mvI5kWFHQORX/AFTKJN5KKoVhoTGFs1OddoR4QuiDMlb"
+      crossorigin="anonymous"
+    ></script>
     <script type="module" src="src/app.js"></script>
   </body>
 </html>
