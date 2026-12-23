@@ -252,6 +252,7 @@ Use subtle curved connectors or visual indicators to associate widgets with thei
 - Recalculate the operation fan connectors after an operation expands or collapses so arrows terminate at the updated operation edge.
 
 Widget scrolling must not unintentionally pan or zoom the underlying canvas.
+
 - Contain wheel scrolling inside Arrays and operation widgets so the canvas does not pan when the cursor is over widget content.
 
 ## 7. Topic Content Structure
@@ -520,3 +521,177 @@ Inspect the implementation.
 Visualize the algorithm.
 
 Keep the experience simple, interactive, fast, and distraction-free.
+
+## Multi-Agent Development Orchestration
+
+### 1. Agent Roles
+
+Use the custom agents defined in `.codex/agents/`.
+
+- `planner`: Requirement analysis and architecture planning.
+- `developer`: Implementation, testing and defect resolution.
+- `reviewer`: Independent validation and documentation.
+- Primary Codex agent: Workflow orchestration and coordination.
+
+Use the models and reasoning configurations defined in each agent's TOML file.
+
+Do not silently substitute unavailable models or custom agents. Report configuration or availability issues to the user.
+
+### 2. Workflow Execution
+
+For feature implementations, substantial content updates, bug fixes and architectural changes, execute the following sequential workflow:
+
+Planning → Implementation → Validation → Correction, if needed → Documentation → Cleanup → Final Summary.
+
+Explicitly spawn the configured custom agents for their respective responsibilities.
+
+Do not execute dependent phases concurrently.
+
+Minor changes such as typo corrections may be handled directly by the primary agent.
+
+### 3. Workspace Initialization
+
+Before spawning any agents:
+
+1. Generate a unique task identifier.
+2. Create a temporary workspace at `.codex/workspace/<task-id>/`.
+3. Save the complete user requirements in `requirements.md`.
+4. Include relevant constraints, scope and acceptance criteria.
+5. Preserve the original requirements throughout the workflow.
+6. Pass the exact task workspace path to every participating agent.
+
+The task workspace contains:
+
+- `requirements.md`
+- `plan.md`
+- `implementation.md`
+- `review.md`
+
+These are temporary agent handoff artifacts and must not become permanent application documentation.
+
+### 4. Planning Phase
+
+1. Spawn the `planner` agent.
+2. Provide the task workspace path.
+3. Instruct it to read `requirements.md` and inspect the repository.
+4. Instruct it to create `plan.md`.
+5. Wait for planning to complete.
+6. Verify that the implementation plan is complete.
+7. Resolve material ambiguities before proceeding.
+
+Do not modify application source code during planning.
+
+### 5. Implementation Phase
+
+1. Spawn the `developer` agent.
+2. Provide the task workspace path.
+3. Instruct it to read `requirements.md` and `plan.md`.
+4. Implement the approved plan.
+5. Execute relevant tests, linting and build checks.
+6. Write implementation results to `implementation.md`.
+7. Wait for implementation to complete.
+
+Do not proceed to validation while the developer is modifying source files.
+
+### 6. Validation Phase
+
+1. Spawn the `reviewer` agent.
+2. Provide the task workspace path.
+3. Instruct it to read all existing handoff files.
+4. Independently inspect the actual source code changes.
+5. Validate requirements and acceptance criteria.
+6. Run appropriate verification checks.
+7. Write findings to `review.md`.
+8. Return a validation status of PASSED or FAILED.
+
+### 7. Correction Cycle
+
+If validation returns FAILED:
+
+1. Send the developer agent the review findings.
+2. Instruct the developer to read `review.md`.
+3. Correct the reported defects.
+4. Rerun relevant tests.
+5. Update `implementation.md`.
+6. Return the implementation to the reviewer for independent validation.
+7. Update `review.md`.
+
+Allow a maximum of three correction cycles.
+
+If validation still fails after three cycles:
+
+- Stop further implementation.
+- Collect and summarize all unresolved defects.
+- Report the task as FAILED.
+- Do not claim successful implementation.
+- Proceed to terminal cleanup after gathering all information necessary for the final report.
+
+### 8. Documentation Phase
+
+If validation returns PASSED:
+
+1. Instruct the reviewer to update relevant permanent documentation.
+2. Update README.md only when necessary.
+3. Document significant implementation decisions.
+4. Preserve existing documentation conventions.
+5. Record documentation updates in `review.md`.
+6. Verify documentation matches the implemented behavior.
+
+Do not create permanent copies of temporary handoff files.
+
+### 9. Mandatory Workspace Cleanup
+
+The primary orchestrator is solely responsible for workspace cleanup.
+
+For every normally completed task, regardless of whether the final result is PASSED, FAILED or BLOCKED:
+
+1. Wait for all participating agents to finish.
+2. Collect implementation results, validation findings, documentation changes and unresolved issues.
+3. Prepare the final task summary before deleting handoff artifacts.
+4. Verify the exact task workspace path belongs to `.codex/workspace/`.
+5. Delete only the current task's temporary workspace directory and its contents.
+6. Verify that the current task workspace no longer exists.
+7. Report the cleanup result in the final summary.
+
+If no other tasks are active, `.codex/workspace/` must contain no files or directories after cleanup.
+
+Never delete:
+
+- `.codex/config.toml`
+- `.codex/agents/`
+- `AGENTS.md`
+- Application source code.
+- Permanent documentation.
+- Existing user files.
+- Another active task's workspace.
+
+Do not use a broad deletion command that could affect unrelated files or active tasks.
+
+If execution is unexpectedly interrupted, preserve the incomplete workspace for recovery. On a subsequent run, resume the incomplete task or clean up its workspace after confirming that the task is no longer active and its artifacts are no longer needed.
+
+No temporary workspace files should be committed to Git.
+
+### 10. Final Summary
+
+After cleanup, provide a concise report containing:
+
+- Task status.
+- Features implemented.
+- Files created or modified.
+- Tests executed.
+- Test and build results.
+- Validation status.
+- Documentation updates.
+- Unresolved issues or limitations.
+- Workspace cleanup status.
+
+### 11. General Constraints
+
+- Preserve existing application requirements.
+- Avoid unrelated changes.
+- Reuse existing code and components.
+- Do not allow concurrent modifications to the same source files.
+- Do not commit, push or deploy unless explicitly requested.
+- Do not report unverified results as successful.
+- Follow existing repository security and coding conventions.
+- Complete mandatory cleanup before returning the final task response.
