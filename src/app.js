@@ -1,9 +1,9 @@
-import { appConfig, applyCssConfig } from "./config/app-config.js?v=6";
-import { loadCurriculum } from "./data/curriculum-loader.js?v=6";
-import { ConnectorManager } from "./connectors/connector-manager.js?v=6";
-import { createOperationList } from "./components/operation-list.js?v=6";
-import { renderMindMap } from "./components/mind-map.js?v=6";
-import { getAppElements } from "./utils/dom.js?v=6";
+import { appConfig, applyCssConfig } from "./config/app-config.js?v=7";
+import { loadCurriculum } from "./data/curriculum-loader.js?v=7";
+import { ConnectorManager } from "./connectors/connector-manager.js?v=7";
+import { createOperationList } from "./components/operation-list.js?v=7";
+import { renderMindMap } from "./components/mind-map.js?v=7";
+import { getAppElements } from "./utils/dom.js?v=7";
 
 applyCssConfig();
 
@@ -54,6 +54,7 @@ function closeOperations() {
   operationsLayer.classList.remove("is-visible");
   operationsLayer.replaceChildren();
   operationsLayer.dataset.topicId = "";
+  operationsLayer.dataset.side = "";
   operationsLayer.setAttribute("aria-label", "Operation topics");
   activeTopicId = null;
 }
@@ -74,6 +75,7 @@ function toggleTopic(topicId) {
   operationsLayer.replaceChildren();
   createOperationList(operationsLayer, topic.operations);
   operationsLayer.dataset.topicId = topicId;
+  operationsLayer.dataset.side = appConfig.layout.topicSlots[topicId]?.side || "left";
   operationsLayer.setAttribute("aria-label", topic.title + " operations");
   operationsLayer.classList.add("is-visible");
   topicElement.widget.classList.add("is-expanded");

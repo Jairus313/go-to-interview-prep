@@ -150,7 +150,8 @@ DSA
 - Let the canvas grow when the viewport is too narrow to preserve widget spacing; use scrolling rather than pushing widgets into each other or clipping them.
 - Reposition the map and its connectors when the viewport changes so content is not clipped at responsive widths.
 - Keep the "Data Structures and Algorithms" root widget centered in the canvas at all viewport sizes.
-- Expand the canvas to the minimum width required by the fixed operation, Arrays, and root spacing before allowing horizontal scrolling.
+- Expand the canvas to the minimum width required by the fixed operation, topic, and root spacing before allowing horizontal scrolling.
+- Size the canvas in both dimensions from the rendered topic cards and active operation column; the canvas must contain every widget, connector endpoint and expanded operation before scrolling is offered.
 
 ### Central Root Widget Styling
 
@@ -377,7 +378,7 @@ Start with two primary branches.
 ### Multi-topic layout and acceptance checks
 
 - Keep Arrays left and Linked List right of the centered root. Configure branch sides and spacing once in the layout config. Pin the root-facing edges of topic cards and topic-facing edges of operations; expand outward with approximately 90px gaps. Reserve a distinct position for each additional topic.
-- Center the initial scroll position on the root when the canvas exceeds the viewport. Reserve vertical space for the tallest operation column, including one expanded row, gaps and title clearance. Grow the scrollable canvas so the first and last rows remain reachable.
+- Center the initial scroll position on the root when the canvas exceeds the viewport. Reserve vertical space for the tallest operation column, including one expanded row, gaps and title clearance. Grow the scrollable canvas so the first and last rows remain reachable. Recalculate this bound after topic or operation expansion, collapse, resize and font/layout settling; never allow widgets or fan paths to extend beyond the canvas boundary.
 - Keep one root connector per topic. Mirror the active fan from the outward card midpoint to the nearest operation edges. Layout and the SVG fan must still work if LeaderLine fails to load.
 - Validate unique topic IDs and globally unique operation IDs before rendering. Prefix new operation IDs with the topic ID; preserve existing Arrays IDs. Reuse the shared operation layer and scope events to the active topic.
 - Check desktop and short mobile layouts (e.g. 390 × 480) after rendering settles. Switch Arrays → Linked List → Arrays with an operation open, verify keyboard activation and internal scrolling, and check arrow endpoints after resize and scroll. Expect two root lines with LeaderLine loaded and 0/12/14 fan paths for closed/Arrays/Linked List.

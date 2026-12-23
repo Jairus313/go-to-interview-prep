@@ -326,7 +326,7 @@ button {
 
 .operation-cluster.is-visible { display: grid; }
 
-.operation-cluster[data-topic-id="linked-list"] .operation-node {
+.operation-cluster[data-side="right"] .operation-node {
   justify-self: start;
 }
 
