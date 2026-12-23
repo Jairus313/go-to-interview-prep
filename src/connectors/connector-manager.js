@@ -32,16 +32,33 @@ export class ConnectorManager {
   positionTopics() {
     const { canvas, rootNode, topicElements } = this.elements;
     if (!canvas || !rootNode || !topicElements) return;
+    const gap = this.config.layout.arraysToRootGap;
+    const topicHeight = Math.max(...Object.values(topicElements).map(({ widget }) => widget.offsetHeight));
+    const activeTopicId = this.elements.operationsLayer?.dataset.topicId;
+    const activeSlot = this.config.layout.topicSlots[activeTopicId] || { slot: 0 };
+    const operationHeight = this.elements.operationsLayer?.classList.contains("is-visible")
+      ? this.elements.operationsLayer.offsetHeight
+      : 0;
+    const maximumOffset = Math.max(...Object.entries(topicElements).map(([topicId]) => {
+      const slot = this.config.layout.topicSlots[topicId] || { slot: 0 };
+      return slot.slot * (topicHeight + gap);
+    }));
+    const minimumHeight = Math.max(window.innerHeight - 24, 320);
+    const topicRequiredHeight = 2 * (maximumOffset + topicHeight / 2 + 24);
+    const operationRequiredHeight = 2 * (activeSlot.slot * (topicHeight + gap) + operationHeight / 2 + 24);
+    const requiredHeight = Math.max(minimumHeight, topicRequiredHeight, operationRequiredHeight);
+    canvas.style.minHeight = String(requiredHeight) + "px";
     const canvasRect = canvas.getBoundingClientRect();
     const rootRect = rootNode.getBoundingClientRect();
-    const gap = this.config.layout.arraysToRootGap;
 
     Object.entries(topicElements).forEach(([topicId, topicElement]) => {
-      const isRightBranch = topicId === "linked-list";
+      const slot = this.config.layout.topicSlots[topicId] || { side: "left", slot: 0 };
       const widget = topicElement.widget;
-      widget.style.top = `${canvas.clientHeight / 2}px`;
+      const slotOffset = slot.slot * (topicHeight + gap);
+      const center = canvas.clientHeight / 2;
+      widget.style.top = `${center + (slot.side === "right" ? slotOffset : -slotOffset)}px`;
       widget.style.transform = "translateY(-50%)";
-      if (isRightBranch) {
+      if (slot.side === "right") {
         widget.style.left = `${rootRect.right - canvasRect.left + gap}px`;
         widget.style.right = "auto";
       } else {
@@ -59,10 +76,10 @@ export class ConnectorManager {
 
     const canvasRect = canvas.getBoundingClientRect();
     const topicRect = topicElement.widget.getBoundingClientRect();
-    const isRightBranch = topicId === "linked-list";
-    operationsLayer.style.top = `${canvas.clientHeight / 2}px`;
+    const slot = this.config.layout.topicSlots[topicId] || { side: "left", slot: 0 };
+    operationsLayer.style.top = `${topicRect.top - canvasRect.top + topicRect.height / 2}px`;
     operationsLayer.style.transform = "translateY(-50%)";
-    if (isRightBranch) {
+    if (slot.side === "right") {
       operationsLayer.style.left = `${topicRect.right - canvasRect.left + this.config.layout.operationToArraysGap}px`;
       operationsLayer.style.right = "auto";
     } else {
@@ -79,15 +96,14 @@ export class ConnectorManager {
 
     this.positionRoot();
     this.positionTopics();
-    if (!window.LeaderLine) return;
 
     Object.entries(topicElements).forEach(([topicId, topicElement]) => {
-      const isRightBranch = topicId === "linked-list";
+      const slot = this.config.layout.topicSlots[topicId] || { side: "left", slot: 0 };
       const anchor = topicElement.widget.classList.contains("is-expanded") ? topicElement.widget : topicElement.node;
       this.createRootLine(
         rootNode,
         anchor,
-        isRightBranch
+        slot.side === "right"
           ? { startSocket: "right", endSocket: "left" }
           : { startSocket: "left", endSocket: "right" },
       );
@@ -102,7 +118,8 @@ export class ConnectorManager {
     if (!topicElement) return;
     const canvasRect = canvas.getBoundingClientRect();
     const anchorRect = topicElement.widget.getBoundingClientRect();
-    const isRightBranch = topicId === "linked-list";
+    const slot = this.config.layout.topicSlots[topicId] || { side: "left", slot: 0 };
+    const isRightBranch = slot.side === "right";
     const hubX = (isRightBranch ? anchorRect.right : anchorRect.left) - canvasRect.left;
     const hubY = anchorRect.top - canvasRect.top + anchorRect.height / 2;
     const { curveRatio, minimumCurve, maximumCurve, markerId } = this.config.connectors.operationFan;

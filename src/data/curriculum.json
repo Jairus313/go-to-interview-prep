@@ -222,6 +222,129 @@
           "complexity": "Time: O(1)\nAuxiliary space: O(1)"
         }
       ]
+    },
+    {
+      "id": "doubly-linked-list",
+      "title": "Doubly Linked List",
+      "details": [
+        {
+          "id": "introduction",
+          "title": "Introduction",
+          "text": "A doubly linked list is a linear data structure made of nodes that do not require contiguous memory locations. Each node stores data and references to both the previous and next nodes, enabling bidirectional traversal."
+        },
+        {
+          "id": "types",
+          "title": "Types",
+          "text": "Linear Doubly Linked List: The first node's previous reference and the last node's next reference are None.\nCircular Doubly Linked List: The first and last nodes are connected in both directions, forming a circular structure."
+        }
+      ],
+      "operations": [
+        {
+          "id": "doubly-linked-list-traversal-forward",
+          "title": "Traversal · Forward",
+          "summary": "Visit every node from head to tail using next references.",
+          "code": "class Node:\n\tdef __init__(self, data):\n\t\tself.data = data\n\t\tself.prev = None\n\t\tself.next = None\n\nclass DoublyLinkedList:\n\tdef __init__(self):\n\t\tself.head = None\n\t\tself.tail = None\n\n\tdef traverse_forward(self):\n\t\tcurrent = self.head\n\t\twhile current is not None:\n\t\t\tyield current.data\n\t\t\tcurrent = current.next",
+          "complexity": "Time: O(n) for complete traversal\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "doubly-linked-list-traversal-backward",
+          "title": "Traversal · Backward",
+          "summary": "Visit every node from tail to head using previous references.",
+          "code": "class Node:\n\tdef __init__(self, data):\n\t\tself.data = data\n\t\tself.prev = None\n\t\tself.next = None\n\nclass DoublyLinkedList:\n\tdef __init__(self):\n\t\tself.head = None\n\t\tself.tail = None\n\n\tdef traverse_backward(self):\n\t\tcurrent = self.tail\n\t\twhile current is not None:\n\t\t\tyield current.data\n\t\t\tcurrent = current.prev",
+          "complexity": "Time: O(n) for complete traversal\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "doubly-linked-list-length",
+          "title": "Length",
+          "summary": "Count all nodes by traversing from the head.",
+          "code": "class Node:\n\tdef __init__(self, data):\n\t\tself.data = data\n\t\tself.prev = None\n\t\tself.next = None\n\nclass DoublyLinkedList:\n\tdef __init__(self):\n\t\tself.head = None\n\t\tself.tail = None\n\n\tdef length(self):\n\t\tcount = 0\n\t\tcurrent = self.head\n\t\twhile current is not None:\n\t\t\tcount += 1\n\t\t\tcurrent = current.next\n\t\treturn count",
+          "complexity": "Time: O(n)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "doubly-linked-list-searching",
+          "title": "Searching",
+          "summary": "Return True when the target value is found, otherwise return False.",
+          "code": "class Node:\n\tdef __init__(self, data):\n\t\tself.data = data\n\t\tself.prev = None\n\t\tself.next = None\n\nclass DoublyLinkedList:\n\tdef __init__(self):\n\t\tself.head = None\n\t\tself.tail = None\n\n\tdef search(self, target):\n\t\tcurrent = self.head\n\t\twhile current is not None:\n\t\t\tif current.data == target:\n\t\t\t\treturn True\n\t\t\tcurrent = current.next\n\t\treturn False",
+          "complexity": "Best-case time: O(1)\nWorst-case time: O(n)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "doubly-linked-list-access-index",
+          "title": "Access by Index",
+          "summary": "Retrieve a value at a zero-based index by walking from the head.",
+          "code": "class Node:\n\tdef __init__(self, data):\n\t\tself.data = data\n\t\tself.prev = None\n\t\tself.next = None\n\nclass DoublyLinkedList:\n\tdef __init__(self):\n\t\tself.head = None\n\t\tself.tail = None\n\n\tdef fetch_val(self, index):\n\t\tif index < 0:\n\t\t\traise IndexError(\"Invalid index\")\n\t\tcurrent = self.head\n\t\tfor _ in range(index):\n\t\t\tif current is None:\n\t\t\t\traise IndexError(\"Out of range index\")\n\t\t\tcurrent = current.next\n\t\tif current is None:\n\t\t\traise IndexError(\"Out of range index\")\n\t\treturn current.data",
+          "complexity": "Best-case time: O(1)\nWorst-case time: O(n)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "doubly-linked-list-insert-head",
+          "title": "Insert · Head",
+          "summary": "Insert before the head and update both endpoint references when the list is empty.",
+          "code": "class Node:\n\tdef __init__(self, data):\n\t\tself.data = data\n\t\tself.prev = None\n\t\tself.next = None\n\nclass DoublyLinkedList:\n\tdef __init__(self):\n\t\tself.head = None\n\t\tself.tail = None\n\n\tdef insert_at_head(self, data):\n\t\tnew_node = Node(data)\n\t\tif self.head is None:\n\t\t\tself.head = self.tail = new_node\n\t\t\treturn\n\t\tnew_node.next = self.head\n\t\tself.head.prev = new_node\n\t\tself.head = new_node",
+          "complexity": "Time: O(1)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "doubly-linked-list-insert-end",
+          "title": "Insert · End",
+          "summary": "Insert after the tail in constant time using the tail reference.",
+          "code": "class Node:\n\tdef __init__(self, data):\n\t\tself.data = data\n\t\tself.prev = None\n\t\tself.next = None\n\nclass DoublyLinkedList:\n\tdef __init__(self):\n\t\tself.head = None\n\t\tself.tail = None\n\n\tdef insert_at_end(self, data):\n\t\tnew_node = Node(data)\n\t\tif self.tail is None:\n\t\t\tself.head = self.tail = new_node\n\t\t\treturn\n\t\tnew_node.prev = self.tail\n\t\tself.tail.next = new_node\n\t\tself.tail = new_node",
+          "complexity": "Time: O(1)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "doubly-linked-list-insert-index",
+          "title": "Insert · Index",
+          "summary": "Insert at a zero-based index by rewiring the neighboring previous and next references.",
+          "code": "class Node:\n\tdef __init__(self, data):\n\t\tself.data = data\n\t\tself.prev = None\n\t\tself.next = None\n\nclass DoublyLinkedList:\n\tdef __init__(self):\n\t\tself.head = None\n\t\tself.tail = None\n\n\tdef insert_at_index(self, index, data):\n\t\tif index < 0:\n\t\t\traise IndexError(\"Invalid index\")\n\t\tnew_node = Node(data)\n\t\tif index == 0:\n\t\t\tnew_node.next = self.head\n\t\t\tif self.head is None:\n\t\t\t\tself.tail = new_node\n\t\t\telse:\n\t\t\t\tself.head.prev = new_node\n\t\t\tself.head = new_node\n\t\t\treturn\n\t\tcurrent = self.head\n\t\tfor _ in range(index - 1):\n\t\t\tif current is None:\n\t\t\t\traise IndexError(\"Out of range index\")\n\t\t\tcurrent = current.next\n\t\tif current is None:\n\t\t\traise IndexError(\"Out of range index\")\n\t\tnew_node.prev = current\n\t\tnew_node.next = current.next\n\t\tif current.next is None:\n\t\t\tself.tail = new_node\n\t\telse:\n\t\t\tcurrent.next.prev = new_node\n\t\tcurrent.next = new_node",
+          "complexity": "Best-case time: O(1)\nWorst-case time: O(n)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "doubly-linked-list-delete-head",
+          "title": "Delete · Head",
+          "summary": "Remove the head and clear the new head's previous reference.",
+          "code": "class Node:\n\tdef __init__(self, data):\n\t\tself.data = data\n\t\tself.prev = None\n\t\tself.next = None\n\nclass DoublyLinkedList:\n\tdef __init__(self):\n\t\tself.head = None\n\t\tself.tail = None\n\n\tdef delete_at_head(self):\n\t\tif self.head is None:\n\t\t\traise IndexError(\"Empty linked list\")\n\t\tself.head = self.head.next\n\t\tif self.head is None:\n\t\t\tself.tail = None\n\t\telse:\n\t\t\tself.head.prev = None",
+          "complexity": "Time: O(1)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "doubly-linked-list-delete-end",
+          "title": "Delete · End",
+          "summary": "Remove the tail and clear the new tail's next reference.",
+          "code": "class Node:\n\tdef __init__(self, data):\n\t\tself.data = data\n\t\tself.prev = None\n\t\tself.next = None\n\nclass DoublyLinkedList:\n\tdef __init__(self):\n\t\tself.head = None\n\t\tself.tail = None\n\n\tdef delete_at_end(self):\n\t\tif self.tail is None:\n\t\t\traise IndexError(\"Empty linked list\")\n\t\tself.tail = self.tail.prev\n\t\tif self.tail is None:\n\t\t\tself.head = None\n\t\telse:\n\t\t\tself.tail.next = None",
+          "complexity": "Time: O(1)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "doubly-linked-list-delete-index",
+          "title": "Delete · Index",
+          "summary": "Locate and remove a node by connecting its previous and next neighbors.",
+          "code": "class Node:\n\tdef __init__(self, data):\n\t\tself.data = data\n\t\tself.prev = None\n\t\tself.next = None\n\nclass DoublyLinkedList:\n\tdef __init__(self):\n\t\tself.head = None\n\t\tself.tail = None\n\n\tdef delete_at_index(self, index):\n\t\tif index < 0:\n\t\t\traise IndexError(\"Invalid index\")\n\t\tcurrent = self.head\n\t\tfor _ in range(index):\n\t\t\tif current is None:\n\t\t\t\traise IndexError(\"Out of range index\")\n\t\t\tcurrent = current.next\n\t\tif current is None:\n\t\t\traise IndexError(\"Out of range index\")\n\t\tif current.prev is None:\n\t\t\tself.head = current.next\n\t\telse:\n\t\t\tcurrent.prev.next = current.next\n\t\tif current.next is None:\n\t\t\tself.tail = current.prev\n\t\telse:\n\t\t\tcurrent.next.prev = current.prev",
+          "complexity": "Best-case time: O(1)\nWorst-case time: O(n)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "doubly-linked-list-delete-value",
+          "title": "Delete · Value",
+          "summary": "Remove the first node containing the target and report whether deletion succeeded.",
+          "code": "class Node:\n\tdef __init__(self, data):\n\t\tself.data = data\n\t\tself.prev = None\n\t\tself.next = None\n\nclass DoublyLinkedList:\n\tdef __init__(self):\n\t\tself.head = None\n\t\tself.tail = None\n\n\tdef delete_by_value(self, target):\n\t\tcurrent = self.head\n\t\twhile current is not None:\n\t\t\tif current.data == target:\n\t\t\t\tif current.prev is None:\n\t\t\t\t\tself.head = current.next\n\t\t\t\telse:\n\t\t\t\t\tcurrent.prev.next = current.next\n\t\t\t\tif current.next is None:\n\t\t\t\t\tself.tail = current.prev\n\t\t\t\telse:\n\t\t\t\t\tcurrent.next.prev = current.prev\n\t\t\t\treturn True\n\t\t\tcurrent = current.next\n\t\treturn False",
+          "complexity": "Best-case time: O(1)\nWorst-case time: O(n)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "doubly-linked-list-update-index",
+          "title": "Update · Index",
+          "summary": "Replace the data at a zero-based index without changing any links.",
+          "code": "class Node:\n\tdef __init__(self, data):\n\t\tself.data = data\n\t\tself.prev = None\n\t\tself.next = None\n\nclass DoublyLinkedList:\n\tdef __init__(self):\n\t\tself.head = None\n\t\tself.tail = None\n\n\tdef update_at_index(self, index, data):\n\t\tif index < 0:\n\t\t\traise IndexError(\"Invalid index\")\n\t\tcurrent = self.head\n\t\tfor _ in range(index):\n\t\t\tif current is None:\n\t\t\t\traise IndexError(\"Out of range index\")\n\t\t\tcurrent = current.next\n\t\tif current is None:\n\t\t\traise IndexError(\"Out of range index\")\n\t\tcurrent.data = data",
+          "complexity": "Best-case time: O(1)\nWorst-case time: O(n)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "doubly-linked-list-reverse",
+          "title": "Reverse in Place",
+          "summary": "Swap every node's previous and next references, then swap head and tail.",
+          "code": "class Node:\n\tdef __init__(self, data):\n\t\tself.data = data\n\t\tself.prev = None\n\t\tself.next = None\n\nclass DoublyLinkedList:\n\tdef __init__(self):\n\t\tself.head = None\n\t\tself.tail = None\n\n\tdef reverse(self):\n\t\tcurrent = self.head\n\t\twhile current is not None:\n\t\t\tnext_node = current.next\n\t\t\tcurrent.prev, current.next = current.next, current.prev\n\t\t\tcurrent = next_node\n\t\tself.head, self.tail = self.tail, self.head",
+          "complexity": "Time: O(n)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "doubly-linked-list-is-empty",
+          "title": "Is Empty",
+          "summary": "Return whether the head reference is None.",
+          "code": "class Node:\n\tdef __init__(self, data):\n\t\tself.data = data\n\t\tself.prev = None\n\t\tself.next = None\n\nclass DoublyLinkedList:\n\tdef __init__(self):\n\t\tself.head = None\n\t\tself.tail = None\n\n\tdef is_list_empty(self):\n\t\treturn self.head is None",
+          "complexity": "Time: O(1)\nAuxiliary space: O(1)"
+        }
+      ]
     }
   ]
 }

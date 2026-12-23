@@ -7,19 +7,23 @@ function assertString(value, path) {
 }
 
 function validateCurriculum(curriculum) {
-  if (!curriculum || curriculum.schemaVersion !== 1 || !Array.isArray(curriculum.topics)) {
+  if (curriculum?.schemaVersion !== 1 || !Array.isArray(curriculum?.topics)) {
     throw new Error("Curriculum JSON must use schemaVersion 1 and provide a topics array.");
   }
 
   assertString(curriculum.root?.id, "root.id");
   assertString(curriculum.root?.title, "root.title");
+  const topicIds = new Set();
+  const operationIds = new Set();
 
   curriculum.topics.forEach((topic, topicIndex) => {
     const topicPath = `topics[${topicIndex}]`;
     assertString(topic.id, `${topicPath}.id`);
     assertString(topic.title, `${topicPath}.title`);
+    if (topicIds.has(topic.id)) throw new Error(`Duplicate topic id: ${topic.id}`);
+    topicIds.add(topic.id);
     if (!Array.isArray(topic.details) || !Array.isArray(topic.operations)) {
-      throw new Error(`${topicPath} must provide details and operations arrays.`);
+      throw new TypeError(`${topicPath} must provide details and operations arrays.`);
     }
 
     topic.details.forEach((detail, detailIndex) => {
@@ -34,6 +38,8 @@ function validateCurriculum(curriculum) {
 
     topic.operations.forEach((operation, operationIndex) => {
       requiredOperationFields.forEach((field) => assertString(operation[field], `${topicPath}.operations[${operationIndex}].${field}`));
+      if (operationIds.has(operation.id)) throw new Error(`Duplicate operation id: ${operation.id}`);
+      operationIds.add(operation.id);
     });
   });
 
