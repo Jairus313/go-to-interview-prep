@@ -1,4 +1,5 @@
-import { highlightPython } from "../utils/highlight-python.js";
+import { highlightPython } from "../utils/highlight-python.js?v=5";
+import { decodeEscapedText } from "../utils/dom.js?v=5";
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (character) => ({
@@ -10,6 +11,20 @@ function escapeHtml(value) {
   }[character]));
 }
 
+function renderDetailText(value) {
+  const lines = decodeEscapedText(value).split("\n");
+
+  return lines.map((line, index) => {
+    const separatorIndex = line.indexOf(":");
+    const hasLabel = separatorIndex > 0;
+    const content = hasLabel
+      ? `<strong class="array-detail-label">${escapeHtml(line.slice(0, separatorIndex).trim())}:</strong> ${escapeHtml(line.slice(separatorIndex + 1).trim())}`
+      : escapeHtml(line);
+
+    return `<span class="array-detail-line">${content}</span>${index < lines.length - 1 ? "<br>" : ""}`;
+  }).join("");
+}
+
 export function renderMindMap(container, curriculum) {
   container.innerHTML = curriculum.topics.map((topic) => `
     <div class="branch-widget ${topic.id}-widget" id="${escapeHtml(topic.id)}Widget" data-branch-id="${escapeHtml(topic.id)}">
@@ -18,9 +33,9 @@ export function renderMindMap(container, curriculum) {
         ${topic.details.map((detail) => `
           <div class="array-inline-item">
             <strong>${escapeHtml(detail.title)}</strong>
-            <span>${escapeHtml(detail.text)}</span>
-            ${detail.complexity ? `<span class="array-inline-meta">${escapeHtml(detail.complexity)}</span>` : ""}
-            ${detail.code ? `<code class="array-inline-code">${highlightPython(detail.code)}</code>` : ""}
+            <span>${renderDetailText(detail.text)}</span>
+            ${detail.complexity ? `<span class="array-inline-meta">${escapeHtml(decodeEscapedText(detail.complexity))}</span>` : ""}
+            ${detail.code ? `<code class="array-inline-code">${highlightPython(decodeEscapedText(detail.code))}</code>` : ""}
           </div>
         `).join("")}
       </div>
