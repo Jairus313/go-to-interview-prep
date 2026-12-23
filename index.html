@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#edf5ff" />
     <title>DSA Revision Map</title>
-    <link rel="stylesheet" href="styles.css?v=5" />
+    <link rel="stylesheet" href="styles.css?v=8" />
   </head>
   <body>
     <main class="canvas-shell" aria-label="DSA revision canvas">
-      <div class="canvas" id="canvas" tabindex="0" aria-label="Interactive DSA canvas">
+      <div class="canvas" id="canvas" role="application" aria-label="Interactive DSA canvas">
         <h1 class="canvas-hint">DSA topics</h1>
         <div id="mindMapNodes"></div>
         <svg class="connector-layer" id="connectorLayer" aria-hidden="true">
@@ -20,7 +20,7 @@
           </defs>
           <g id="operationConnectors"></g>
         </svg>
-        <div class="operation-cluster" id="arraysOperations" aria-label="Arrays topics"></div>
+        <div class="operation-cluster" id="operationsLayer" aria-label="Operation topics"></div>
         <div class="widget-layer" id="revisionWidgets" aria-live="polite"></div>
         <button class="root-node" type="button" aria-label="Data Structures and Algorithms root topic">
           <span class="root-title">Data Structures and Algorithms</span>
@@ -32,6 +32,6 @@
       integrity="sha384-5yk/4LtMm3TirXw2L8d3mvI5kWFHQORX/AFTKJN5KKoVhoTGFs1OddoR4QuiDMlb"
       crossorigin="anonymous"
     ></script>
-    <script type="module" src="src/app.js?v=5"></script>
+    <script type="module" src="src/app.js?v=6"></script>
   </body>
 </html>

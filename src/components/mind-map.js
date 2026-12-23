@@ -21,7 +21,7 @@ function renderDetailText(value) {
       ? `<strong class="array-detail-label">${escapeHtml(line.slice(0, separatorIndex).trim())}:</strong> ${escapeHtml(line.slice(separatorIndex + 1).trim())}`
       : escapeHtml(line);
 
-    return `<span class="array-detail-line">${content}</span>${index < lines.length - 1 ? "<br>" : ""}`;
+    return `<span class="array-detail-line">${content}</span>`;
   }).join("");
 }
 
@@ -29,7 +29,7 @@ export function renderMindMap(container, curriculum) {
   container.innerHTML = curriculum.topics.map((topic) => `
     <div class="branch-widget ${topic.id}-widget" id="${escapeHtml(topic.id)}Widget" data-branch-id="${escapeHtml(topic.id)}">
       <button class="topic-node ${escapeHtml(topic.id)}-node" id="${escapeHtml(topic.id)}Node" type="button" aria-label="${escapeHtml(topic.title)} topic" aria-expanded="false">${escapeHtml(topic.title)}</button>
-      <div class="arrays-detail-panel" id="${topic.id}Details" hidden>
+      <div class="topic-detail-panel" id="${topic.id}Details" hidden>
         ${topic.details.map((detail) => `
           <div class="array-inline-item">
             <strong>${escapeHtml(detail.title)}</strong>
