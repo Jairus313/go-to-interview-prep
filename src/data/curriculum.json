@@ -345,6 +345,59 @@
           "complexity": "Time: O(1)\nAuxiliary space: O(1)"
         }
       ]
+    },
+    {
+      "id": "stack",
+      "title": "Stack",
+      "details": [
+        {
+          "id": "introduction",
+          "title": "Introduction",
+          "text": "A stack is a linear data structure that follows the Last In, First Out (LIFO) principle. Elements are inserted and removed from the same end, known as the top of the stack."
+        },
+        {
+          "id": "types",
+          "title": "Types",
+          "text": "Array-Based Stack: Implements a stack using an array or dynamic array.\nLinked List-Based Stack: Implements a stack using linked nodes, where the head represents the top."
+        }
+      ],
+      "operations": [
+        {
+          "id": "stack-push",
+          "title": "Push",
+          "summary": "Insert an element onto the top of the stack.",
+          "code": "class Stack:\n\tdef __init__(self):\n\t\tself.stack = []\n\n\tdef push(self, data):\n\t\tself.stack.append(data)",
+          "complexity": "Amortized time: O(1)\nWorst-case time: O(n) during resizing\nAuxiliary space: O(1), excluding internal resizing"
+        },
+        {
+          "id": "stack-pop",
+          "title": "Pop",
+          "summary": "Remove and return the top element of the stack. Raise an exception if the stack is empty.",
+          "code": "class Stack:\n\tdef __init__(self):\n\t\tself.stack = []\n\n\tdef pop(self):\n\t\tif not self.stack:\n\t\t\traise IndexError(\"Empty stack\")\n\n\t\treturn self.stack.pop()",
+          "complexity": "Amortized time: O(1)\nWorst-case time: O(n) during resizing\nAuxiliary space: O(1), excluding internal resizing"
+        },
+        {
+          "id": "stack-peek",
+          "title": "Peek",
+          "summary": "Return the top element without removing it from the stack.",
+          "code": "class Stack:\n\tdef __init__(self):\n\t\tself.stack = []\n\n\tdef peek(self):\n\t\tif not self.stack:\n\t\t\traise IndexError(\"Empty stack\")\n\n\t\treturn self.stack[-1]",
+          "complexity": "Time: O(1)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "stack-is-empty",
+          "title": "Is Empty",
+          "summary": "Determine whether the stack contains any elements.",
+          "code": "class Stack:\n\tdef __init__(self):\n\t\tself.stack = []\n\n\tdef is_empty(self):\n\t\treturn len(self.stack) == 0",
+          "complexity": "Time: O(1)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "stack-size",
+          "title": "Size",
+          "summary": "Return the total number of elements currently stored in the stack.",
+          "code": "class Stack:\n\tdef __init__(self):\n\t\tself.stack = []\n\n\tdef size(self):\n\t\treturn len(self.stack)",
+          "complexity": "Time: O(1)\nAuxiliary space: O(1)"
+        }
+      ]
     }
   ]
 }

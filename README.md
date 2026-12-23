@@ -39,6 +39,7 @@ It is intentionally a revision tool rather than a learning-management system: it
 ## Architecture notes
 
 - Curriculum content is data-driven and kept separate from rendering logic. Add new topics and operations in `src/data/curriculum.json`.
+- Topic placement follows the order of `topics` in `src/data/curriculum.json`. For `n` topics, the first `ceil(n/2)` go on the left and the rest go on the right. Each side gets evenly spaced slots starting at 0 in JSON order.
 - `src/data/curriculum.json` is the single curriculum source. The app fetches it at runtime, so content changes take effect on the next page reload without synchronizing another data file.
 - Because Chrome blocks JSON fetches from `file://` pages, run the project through a local static server for development and use GitHub Pages for production previews.
 - The JSON schema contains `root`, `topics`, `details`, and `operations`; inline details own their text and complexity, with optional Python code when useful, while operations contain only outward widget content.
@@ -57,4 +58,8 @@ Serve the project directory with any static server, then open the server URL, fo
 python3 -m http.server 8000
 ```
 
-Open `http://localhost:8000/`, expand Arrays, and select an operation. The canvas should preserve its fixed spacing, keep the root centered, update connectors on resize/scroll, and contain scrolling inside expanded widgets. Chrome blocks runtime JSON requests from direct `file://` pages, so a static server is required for local development.
+Open `http://localhost:8000/` on desktop and at a narrow viewport such as 390 × 480. Check the following:
+
+- Expand Arrays, open an operation, then switch to Stack. The Arrays details and arrows should close. With the current four topics, Stack sits on the right below Doubly Linked List. It should show only Introduction and Types, with five operations branching to the right: Push, Pop, Peek, Is Empty, and Size.
+- Open Push, then activate Pop with Enter or Space. Only Pop should remain expanded. Scroll through its Python code and complexity without moving the canvas.
+- Switch to Linked List, then Doubly Linked List, then back to Stack. Each topic should open with its operations collapsed. Resize and scroll to check that the root stays centered in the canvas, widgets remain separated, and arrows stay attached.
