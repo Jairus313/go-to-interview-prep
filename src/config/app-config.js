@@ -12,11 +12,7 @@ export const appConfig = Object.freeze({
     operationCollapsedWidth: 160,
     operationCollapsedHeight: 32,
     operationExpandedHeight: 148,
-    topicSlots: Object.freeze({
-      arrays: Object.freeze({ side: "left", slot: 0 }),
-      "linked-list": Object.freeze({ side: "right", slot: 0 }),
-      "doubly-linked-list": Object.freeze({ side: "right", slot: 1 }),
-    }),
+    topicSlots: Object.freeze({}),
   }),
   connectors: Object.freeze({
     root: Object.freeze({
@@ -38,6 +34,25 @@ export const appConfig = Object.freeze({
     }),
   }),
 });
+
+export function createRuntimeConfig(topics) {
+  const leftCount = Math.ceil(topics.length / 2);
+  const topicSlots = Object.fromEntries(topics.map((topic, index) => {
+    const isLeft = index < leftCount;
+    return [topic.id, Object.freeze({
+      side: isLeft ? "left" : "right",
+      slot: isLeft ? index : index - leftCount,
+    })];
+  }));
+
+  return Object.freeze({
+    ...appConfig,
+    layout: Object.freeze({
+      ...appConfig.layout,
+      topicSlots: Object.freeze(topicSlots),
+    }),
+  });
+}
 
 export function applyCssConfig(documentRef = document) {
   const root = documentRef.documentElement;

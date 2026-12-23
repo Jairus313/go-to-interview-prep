@@ -504,6 +504,7 @@ Keep all repository documentation strictly focused on the application and its im
 
 - Keep all changes within the application scope.
 - Prioritize revision usability and technical accuracy.
+- Never launch, install, configure, or authorize headless Chrome or any headless browser from code, tests, scripts, or agent tooling. Use the shared visible browser or static, non-browser verification instead.
 - Do not introduce features without a clear purpose.
 - Do not invent algorithm behavior or complexity claims.
 - Preserve existing functionality when extending the application.

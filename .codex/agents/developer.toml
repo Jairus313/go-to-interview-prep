@@ -49,6 +49,7 @@ CONSTRAINTS:
 - Do not introduce unrelated changes.
 - Do not introduce unnecessary dependencies.
 - Do not change architecture without approval.
+- Never launch, install, configure, or authorize headless Chrome or any headless browser from code, tests, scripts, or agent tooling.
 - Do not delete workspace files.
 - Do not commit, push or deploy unless explicitly requested.
 - Report blockers to the orchestrator.

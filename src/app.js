@@ -1,4 +1,4 @@
-import { appConfig, applyCssConfig } from "./config/app-config.js?v=7";
+import { applyCssConfig, createRuntimeConfig } from "./config/app-config.js?v=8";
 import { loadCurriculum } from "./data/curriculum-loader.js?v=7";
 import { ConnectorManager } from "./connectors/connector-manager.js?v=7";
 import { createOperationList } from "./components/operation-list.js?v=7";
@@ -24,6 +24,7 @@ function containWidgetScroll(scrollRegion) {
 
 async function bootstrap() {
 const curriculum = await loadCurriculum();
+const runtimeConfig = createRuntimeConfig(curriculum.topics);
 const nodesLayer = document.querySelector("#mindMapNodes");
 const rootTitle = document.querySelector(".root-title");
 renderMindMap(nodesLayer, curriculum);
@@ -38,7 +39,7 @@ const {
   canvasShell,
   rootNode,
 } = elements;
-const connectorManager = new ConnectorManager(elements, appConfig);
+const connectorManager = new ConnectorManager(elements, runtimeConfig);
 const topicsById = new Map(curriculum.topics.map((topic) => [topic.id, topic]));
 let activeTopicId = null;
 
@@ -75,7 +76,7 @@ function toggleTopic(topicId) {
   operationsLayer.replaceChildren();
   createOperationList(operationsLayer, topic.operations);
   operationsLayer.dataset.topicId = topicId;
-  operationsLayer.dataset.side = appConfig.layout.topicSlots[topicId]?.side || "left";
+  operationsLayer.dataset.side = runtimeConfig.layout.topicSlots[topicId].side;
   operationsLayer.setAttribute("aria-label", topic.title + " operations");
   operationsLayer.classList.add("is-visible");
   topicElement.widget.classList.add("is-expanded");

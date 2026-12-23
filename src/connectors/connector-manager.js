@@ -56,7 +56,7 @@ export class ConnectorManager {
       const widget = topicElement.widget;
       const slotOffset = slot.slot * (topicHeight + gap);
       const center = canvas.clientHeight / 2;
-      widget.style.top = `${center + (slot.side === "right" ? slotOffset : -slotOffset)}px`;
+      widget.style.top = `${center + slotOffset}px`;
       widget.style.transform = "translateY(-50%)";
       if (slot.side === "right") {
         widget.style.left = `${rootRect.right - canvasRect.left + gap}px`;

@@ -29,6 +29,7 @@ VALIDATION RULES:
 - Avoid unnecessary style-only feedback.
 - Report actionable findings with file references.
 - Do not modify application source code during validation.
+- Never launch, install, configure, or authorize headless Chrome or any headless browser from code, tests, scripts, or agent tooling. Use the shared visible browser or static, non-browser verification instead.
 
 OUTPUT:
 Write or update review.md inside the assigned task workspace.
