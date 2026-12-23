@@ -4,7 +4,7 @@
  */
 export const appConfig = Object.freeze({
   layout: Object.freeze({
-    canvasMinWidth: 1840,
+    canvasMinWidth: 2240,
     operationToArraysGap: 90,
     arraysToRootGap: 90,
     operationColumnWidth: 280,

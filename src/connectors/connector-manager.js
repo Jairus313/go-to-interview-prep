@@ -25,59 +25,98 @@ export class ConnectorManager {
   positionRoot() {
     const { canvas, rootNode } = this.elements;
     if (!canvas || !rootNode) return;
-    const canvasRect = canvas.getBoundingClientRect();
-    rootNode.style.left = `${canvasRect.width / 2}px`;
+    rootNode.style.left = `${canvas.clientWidth / 2}px`;
     rootNode.style.right = "auto";
   }
 
-  positionArrays() {
-    const { canvas, rootNode, arraysWidget } = this.elements;
-    if (!canvas || !rootNode || !arraysWidget) return;
+  positionTopics() {
+    const { canvas, rootNode, topicElements } = this.elements;
+    if (!canvas || !rootNode || !topicElements) return;
     const canvasRect = canvas.getBoundingClientRect();
     const rootRect = rootNode.getBoundingClientRect();
-    const arraysRight = rootRect.left - this.config.layout.arraysToRootGap;
-    arraysWidget.style.left = "auto";
-    arraysWidget.style.right = `${canvasRect.right - arraysRight}px`;
-    arraysWidget.style.transform = "translateY(-50%)";
+    const gap = this.config.layout.arraysToRootGap;
+
+    Object.entries(topicElements).forEach(([topicId, topicElement]) => {
+      const isRightBranch = topicId === "linked-list";
+      const widget = topicElement.widget;
+      widget.style.top = `${canvas.clientHeight / 2}px`;
+      widget.style.transform = "translateY(-50%)";
+      if (isRightBranch) {
+        widget.style.left = `${rootRect.right - canvasRect.left + gap}px`;
+        widget.style.right = "auto";
+      } else {
+        widget.style.left = "auto";
+        widget.style.right = `${canvasRect.right - rootRect.left + gap}px`;
+      }
+    });
   }
 
   positionOperations() {
-    const { canvas, arraysWidget, operationsLayer } = this.elements;
-    if (!canvas || !arraysWidget || !operationsLayer?.classList.contains("is-visible")) return;
+    const { canvas, topicElements, operationsLayer } = this.elements;
+    const topicId = operationsLayer?.dataset.topicId;
+    const topicElement = topicId ? topicElements?.[topicId] : null;
+    if (!canvas || !topicElement || !operationsLayer?.classList.contains("is-visible")) return;
+
     const canvasRect = canvas.getBoundingClientRect();
-    const arraysRect = arraysWidget.getBoundingClientRect();
-    const operationWidth = operationsLayer.getBoundingClientRect().width;
-    const left = Math.max(24, arraysRect.left - canvasRect.left - operationWidth - this.config.layout.operationToArraysGap);
-    operationsLayer.style.left = `${left}px`;
+    const topicRect = topicElement.widget.getBoundingClientRect();
+    const isRightBranch = topicId === "linked-list";
+    operationsLayer.style.top = `${canvas.clientHeight / 2}px`;
+    operationsLayer.style.transform = "translateY(-50%)";
+    if (isRightBranch) {
+      operationsLayer.style.left = `${topicRect.right - canvasRect.left + this.config.layout.operationToArraysGap}px`;
+      operationsLayer.style.right = "auto";
+    } else {
+      operationsLayer.style.left = "auto";
+      operationsLayer.style.right = `${canvasRect.right - topicRect.left + this.config.layout.operationToArraysGap}px`;
+    }
   }
 
   update() {
-    const { canvas, rootNode, arraysNode, arraysWidget, operationsLayer, connectorLayer, operationConnectors } = this.elements;
+    const { canvas, rootNode, topicElements, operationsLayer, connectorLayer, operationConnectors } = this.elements;
     this.clearRootLines();
     operationConnectors?.replaceChildren();
-    if (!window.LeaderLine || !rootNode || !arraysNode) return;
+    if (!rootNode || !topicElements) return;
 
-    const arraysAnchor = arraysWidget?.classList.contains("is-expanded") ? arraysWidget : arraysNode;
     this.positionRoot();
-    this.positionArrays();
-    this.createRootLine(rootNode, arraysAnchor, { startSocket: "left", endSocket: "right" });
+    this.positionTopics();
+    if (!window.LeaderLine) return;
+
+    Object.entries(topicElements).forEach(([topicId, topicElement]) => {
+      const isRightBranch = topicId === "linked-list";
+      const anchor = topicElement.widget.classList.contains("is-expanded") ? topicElement.widget : topicElement.node;
+      this.createRootLine(
+        rootNode,
+        anchor,
+        isRightBranch
+          ? { startSocket: "right", endSocket: "left" }
+          : { startSocket: "left", endSocket: "right" },
+      );
+    });
+
     if (!operationsLayer?.classList.contains("is-visible")) return;
     this.positionOperations();
     if (!connectorLayer || !operationConnectors || !canvas) return;
 
+    const topicId = operationsLayer.dataset.topicId;
+    const topicElement = topicElements[topicId];
+    if (!topicElement) return;
     const canvasRect = canvas.getBoundingClientRect();
-    const arraysAnchorRect = arraysAnchor.getBoundingClientRect();
-    const hubX = arraysAnchorRect.left - canvasRect.left;
-    const hubY = arraysAnchorRect.top - canvasRect.top + arraysAnchorRect.height / 2;
+    const anchorRect = topicElement.widget.getBoundingClientRect();
+    const isRightBranch = topicId === "linked-list";
+    const hubX = (isRightBranch ? anchorRect.right : anchorRect.left) - canvasRect.left;
+    const hubY = anchorRect.top - canvasRect.top + anchorRect.height / 2;
     const { curveRatio, minimumCurve, maximumCurve, markerId } = this.config.connectors.operationFan;
 
     operationsLayer.querySelectorAll(".operation-node").forEach((operationNode) => {
       const operationRect = operationNode.getBoundingClientRect();
-      const endX = operationRect.right - canvasRect.left;
+      const endX = (isRightBranch ? operationRect.left : operationRect.right) - canvasRect.left;
       const endY = operationRect.top - canvasRect.top + operationRect.height / 2;
-      const curve = Math.max(minimumCurve, Math.min(maximumCurve, (hubX - endX) * curveRatio));
+      const distance = Math.abs(hubX - endX);
+      const curve = Math.max(minimumCurve, Math.min(maximumCurve, distance * curveRatio));
+      const startControlX = hubX + (isRightBranch ? curve : -curve);
+      const endControlX = endX + (isRightBranch ? -curve : curve);
       const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-      path.setAttribute("d", `M ${hubX} ${hubY} C ${hubX - curve} ${hubY}, ${endX + curve} ${endY}, ${endX} ${endY}`);
+      path.setAttribute("d", `M ${hubX} ${hubY} C ${startControlX} ${hubY}, ${endControlX} ${endY}, ${endX} ${endY}`);
       path.setAttribute("marker-end", `url(#${markerId})`);
       operationConnectors.append(path);
     });
@@ -99,3 +138,4 @@ export class ConnectorManager {
     });
   }
 }
+

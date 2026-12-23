@@ -106,6 +106,122 @@
           "complexity": "Time: O(n)\nAuxiliary space: O(1)"
         }
       ]
+    },
+    {
+      "id": "linked-list",
+      "title": "Linked List",
+      "details": [
+        {
+          "id": "introduction",
+          "title": "Introduction",
+          "text": "A linked list is a linear data structure made of nodes that do not require contiguous memory locations. Each node stores data and references that connect it to other nodes."
+        },
+        {
+          "id": "types",
+          "title": "Types",
+          "text": "Singly Linked List: Each node stores data and a reference to the next node.\nDoubly Linked List: Each node stores data and references to both the previous and next nodes.\nCircular Linked List: The last node links back to the first node instead of ending with None."
+        }
+      ],
+      "operations": [
+        {
+          "id": "linked-list-traversal",
+          "title": "Traversal",
+          "summary": "Visit every node sequentially from the head",
+          "code": "class Node:\n\tdef __init__(self, data):\n\t\tself.data = data\n\t\tself.next = None\n\nclass LinkedList:\n\tdef __init__(self):\n\t\tself.head = None\n\n\tdef traverse(self):\n\t\tvalues = []\n\t\tcurrent = self.head\n\t\twhile current is not None:\n\t\t\tvalues.append(current.data)\n\t\t\tcurrent = current.next\n\n\t\treturn values",
+          "complexity": "Time: O(n) for complete traversal\nAuxiliary space: O(n) for returned values"
+        },
+        {
+          "id": "linked-list-length",
+          "title": "Length",
+          "summary": "Count the nodes by traversing from the head to the end of the list.",
+          "code": "class Node:\n\tdef __init__(self, data):\n\t\tself.data = data\n\t\tself.next = None\n\nclass LinkedList:\n\tdef __init__(self):\n\t\tself.head = None\n\n\tdef length(self):\n\t\tcount = 0\n\t\tcurrent = self.head\n\t\twhile current is not None:\n\t\t\tcount += 1\n\t\t\tcurrent = current.next\n\t\treturn count",
+          "complexity": "Time: O(n)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "linked-list-searching",
+          "title": "Searching",
+          "summary": "Traverse the list and return True when the target value is found, otherwise return False.",
+          "code": "class Node:\n\tdef __init__(self, data):\n\t\tself.data = data\n\t\tself.next = None\n\nclass LinkedList:\n\tdef __init__(self):\n\t\tself.head = None\n\n\tdef search(self, target):\n\t\tcurrent = self.head\n\t\twhile current is not None:\n\t\t\tif current.data == target:\n\t\t\t\treturn True\n\t\t\tcurrent = current.next\n\t\treturn False",
+          "complexity": "Best-case time: O(1)\nWorst-case time: O(n)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "linked-list-access-index",
+          "title": "Access by Index",
+          "summary": "Retrieve the value at an index by walking from the head one node at a time.",
+          "code": "class Node:\n\tdef __init__(self, data):\n\t\tself.data = data\n\t\tself.next = None\n\nclass LinkedList:\n\tdef __init__(self):\n\t\tself.head = None\n\n\tdef fetch_val(self, index):\n\t\tif index < 0:\n\t\t\traise IndexError(\"Invalid index\")\n\n\t\tcurrent = self.head\n\t\tfor _ in range(index):\n\t\t\tif current is None:\n\t\t\t\traise IndexError(\"Out of range index\")\n\t\t\tcurrent = current.next\n\n\t\tif current is None:\n\t\t\traise IndexError(\"Out of range index\")\n\t\treturn current.data",
+          "complexity": "Best-case time: O(1)\nWorst-case time: O(n)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "linked-list-insert-head",
+          "title": "Insert · Head",
+          "summary": "Create a node, connect it to the current head and make it the new head.",
+          "code": "class Node:\n\tdef __init__(self, data):\n\t\tself.data = data\n\t\tself.next = None\n\nclass LinkedList:\n\tdef __init__(self):\n\t\tself.head = None\n\n\tdef insert_at_head(self, data):\n\t\tnew_node = Node(data)\n\t\tnew_node.next = self.head\n\t\tself.head = new_node",
+          "complexity": "Time: O(1)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "linked-list-insert-end",
+          "title": "Insert · End",
+          "summary": "Walk to the final node and connect its next reference to the new node.",
+          "code": "class Node:\n\tdef __init__(self, data):\n\t\tself.data = data\n\t\tself.next = None\n\nclass LinkedList:\n\tdef __init__(self):\n\t\tself.head = None\n\n\tdef insert_at_end(self, data):\n\t\tnew_node = Node(data)\n\t\tif self.head is None:\n\t\t\tself.head = new_node\n\t\t\treturn\n\n\t\tcurrent = self.head\n\t\twhile current.next is not None:\n\t\t\tcurrent = current.next\n\t\tcurrent.next = new_node",
+          "complexity": "Time: O(n)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "linked-list-insert-index",
+          "title": "Insert · Index",
+          "summary": "Insert a node after the predecessor at the requested index, accepting the list length as the end position.",
+          "code": "class Node:\n\tdef __init__(self, data):\n\t\tself.data = data\n\t\tself.next = None\n\nclass LinkedList:\n\tdef __init__(self):\n\t\tself.head = None\n\n\tdef insert_at_index(self, index, data):\n\t\tif index < 0:\n\t\t\traise IndexError(\"Invalid index\")\n\n\t\tnew_node = Node(data)\n\t\tif index == 0:\n\t\t\tnew_node.next = self.head\n\t\t\tself.head = new_node\n\t\t\treturn\n\n\t\tcurrent = self.head\n\t\tfor _ in range(index - 1):\n\t\t\tif current is None:\n\t\t\t\traise IndexError(\"Out of range index\")\n\t\t\tcurrent = current.next\n\n\t\tif current is None:\n\t\t\traise IndexError(\"Out of range index\")\n\t\tnew_node.next = current.next\n\t\tcurrent.next = new_node",
+          "complexity": "Best-case time: O(1)\nWorst-case time: O(n)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "linked-list-delete-head",
+          "title": "Delete · Head",
+          "summary": "Remove the first node by advancing the head reference.",
+          "code": "class Node:\n\tdef __init__(self, data):\n\t\tself.data = data\n\t\tself.next = None\n\nclass LinkedList:\n\tdef __init__(self):\n\t\tself.head = None\n\n\tdef delete_at_head(self):\n\t\tif self.head is None:\n\t\t\traise IndexError(\"Empty linked list\")\n\t\tself.head = self.head.next",
+          "complexity": "Time: O(1)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "linked-list-delete-end",
+          "title": "Delete · End",
+          "summary": "Remove the final node by clearing the predecessor's next reference.",
+          "code": "class Node:\n\tdef __init__(self, data):\n\t\tself.data = data\n\t\tself.next = None\n\nclass LinkedList:\n\tdef __init__(self):\n\t\tself.head = None\n\n\tdef delete_at_end(self):\n\t\tif self.head is None:\n\t\t\traise IndexError(\"Empty linked list\")\n\t\tif self.head.next is None:\n\t\t\tself.head = None\n\t\t\treturn\n\n\t\tcurrent = self.head\n\t\twhile current.next.next is not None:\n\t\t\tcurrent = current.next\n\t\tcurrent.next = None",
+          "complexity": "Time: O(n)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "linked-list-delete-index",
+          "title": "Delete · Index",
+          "summary": "Bypass the node at the requested index by updating the predecessor's next reference.",
+          "code": "class Node:\n\tdef __init__(self, data):\n\t\tself.data = data\n\t\tself.next = None\n\nclass LinkedList:\n\tdef __init__(self):\n\t\tself.head = None\n\n\tdef delete_at_index(self, index):\n\t\tif index < 0:\n\t\t\traise IndexError(\"Invalid index\")\n\t\tif self.head is None:\n\t\t\traise IndexError(\"Empty linked list\")\n\t\tif index == 0:\n\t\t\tself.head = self.head.next\n\t\t\treturn\n\n\t\tcurrent = self.head\n\t\tfor _ in range(index - 1):\n\t\t\tif current is None:\n\t\t\t\traise IndexError(\"Out of range index\")\n\t\t\tcurrent = current.next\n\n\t\tif current is None or current.next is None:\n\t\t\traise IndexError(\"Out of range index\")\n\t\tcurrent.next = current.next.next",
+          "complexity": "Best-case time: O(1)\nWorst-case time: O(n)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "linked-list-delete-value",
+          "title": "Delete · Value",
+          "summary": "Find and remove the first node with the target value, returning whether a node was deleted.",
+          "code": "class Node:\n\tdef __init__(self, data):\n\t\tself.data = data\n\t\tself.next = None\n\nclass LinkedList:\n\tdef __init__(self):\n\t\tself.head = None\n\n\tdef delete_by_value(self, target):\n\t\tcurrent = self.head\n\t\tprevious = None\n\t\twhile current is not None:\n\t\t\tif current.data == target:\n\t\t\t\tif previous is None:\n\t\t\t\t\tself.head = current.next\n\t\t\t\telse:\n\t\t\t\t\tprevious.next = current.next\n\t\t\t\treturn True\n\t\t\tprevious = current\n\t\t\tcurrent = current.next\n\t\treturn False",
+          "complexity": "Best-case time: O(1)\nWorst-case time: O(n)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "linked-list-update-index",
+          "title": "Update · Index",
+          "summary": "Walk to the requested node and replace its data without changing any links.",
+          "code": "class Node:\n\tdef __init__(self, data):\n\t\tself.data = data\n\t\tself.next = None\n\nclass LinkedList:\n\tdef __init__(self):\n\t\tself.head = None\n\n\tdef update_at_index(self, index, data):\n\t\tif index < 0:\n\t\t\traise IndexError(\"Invalid index\")\n\n\t\tcurrent = self.head\n\t\tfor _ in range(index):\n\t\t\tif current is None:\n\t\t\t\traise IndexError(\"Out of range index\")\n\t\t\tcurrent = current.next\n\n\t\tif current is None:\n\t\t\traise IndexError(\"Out of range index\")\n\t\tcurrent.data = data",
+          "complexity": "Best-case time: O(1)\nWorst-case time: O(n)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "linked-list-reverse",
+          "title": "Reverse in Place",
+          "summary": "Reverse existing next references with three pointers and update the head to the former tail.",
+          "code": "class Node:\n\tdef __init__(self, data):\n\t\tself.data = data\n\t\tself.next = None\n\nclass LinkedList:\n\tdef __init__(self):\n\t\tself.head = None\n\n\tdef reverse(self):\n\t\tprevious = None\n\t\tcurrent = self.head\n\t\twhile current is not None:\n\t\t\tnext_node = current.next\n\t\t\tcurrent.next = previous\n\t\t\tprevious = current\n\t\t\tcurrent = next_node\n\t\tself.head = previous",
+          "complexity": "Time: O(n)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "linked-list-is-empty",
+          "title": "Is Empty",
+          "summary": "Check whether the head reference is None.",
+          "code": "class Node:\n\tdef __init__(self, data):\n\t\tself.data = data\n\t\tself.next = None\n\nclass LinkedList:\n\tdef __init__(self):\n\t\tself.head = None\n\n\tdef is_list_empty(self):\n\t\treturn self.head is None",
+          "complexity": "Time: O(1)\nAuxiliary space: O(1)"
+        }
+      ]
     }
   ]
 }

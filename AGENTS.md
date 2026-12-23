@@ -240,7 +240,7 @@ Use subtle curved connectors or visual indicators to associate widgets with thei
 
 - Operation details must expand directly inside the clicked operation block; do not create a separate floating popup or nested panel for an operation.
 - Allow only one operation block to be expanded at a time; selecting another operation collapses the previously expanded block.
-- Allow only one topic branch to be expanded at a time; selecting a future branch such as Linked Lists must collapse the currently expanded Arrays branch.
+- Allow one open topic and one open operation at most. Switching topics must reset the previous operation, hidden content, aria-expanded states and fan paths. Reopening a topic starts with its operations collapsed.
 - Keep the operation block's fill and text treatment consistent when it expands.
 - Keep operation blocks at a fixed size; when expanded content exceeds the available area, scroll the operation details internally.
 - Keep collapsed operation blocks compact and centered; expand the clicked block to the wider detail width in place while preserving its right edge.
@@ -299,6 +299,7 @@ All implementations must be logically correct and suitable for technical intervi
 - Use escaped whitespace sequences inside quoted values: `\n` for a newline, `\t` for a tab, and `\n\n` for a paragraph break.
 - Keep escaped sequences on one physical JSON line so the file remains valid JSON.
 - The curriculum loader parses these escapes, and the UI preserves them when rendering detail text, operation summaries, and Python code.
+- Render decoded newline escapes as separate readable lines with consistent vertical spacing across topic details, summaries, complexity text and code. Do not collapse newline-separated labels into a crowded paragraph or add spacing by altering the canonical JSON content.
 
 ### Review checklist for each new data structure
 
@@ -365,27 +366,22 @@ Start with two primary branches.
 - Reverse in place
 - Complexity analysis within each operation
 
-### Linked Lists
+### Linked List
 
-- Introduction
-- Node structure
-- Types
-  - Singly linked list
-  - Doubly linked list
-  - Circular linked list
-- Traversal
-- Insertion
-  - At beginning
-  - At end
-  - At index
-- Deletion
-  - At beginning
-  - At end
-  - At index
-- Searching
-- Updating
-- Reversal
-- Complexity analysis
+- Use the visible title "Linked List" and ID `linked-list`. Show only Introduction (nodes, noncontiguous storage and references) and Types (Singly, Doubly, Circular) in the main card.
+- Keep all 14 operations in order: Traversal, Length, Searching, Access by Index, Insert · Head, Insert · End, Insert · Index, Delete · Head, Delete · End, Delete · Index, Delete · Value, Update · Index, Reverse in Place, Is Empty.
+- Each operation has a short summary, one standalone Python block, then time and auxiliary space on separate lines. Include Node and LinkedList constructors plus just the relevant method. No prints, sample calls or test fixtures in the widget.
+- Use an acyclic singly linked list with head only. No tail or cached length: length and end insertion/deletion take O(n) worst-case time. Traversal yields values. Searching returns a boolean; deletion by value removes only the first match and returns whether it succeeded.
+- Use zero-based indices. Only insertion accepts n. Raise IndexError for invalid indices or deleting the head/end of an empty list. Check that failures preserve links, updates preserve identities, and reversal reuses every node and leaves the old head pointing to None.
+
+### Multi-topic layout and acceptance checks
+
+- Keep Arrays left and Linked List right of the centered root. Configure branch sides and spacing once in the layout config. Pin the root-facing edges of topic cards and topic-facing edges of operations; expand outward with approximately 90px gaps. Reserve a distinct position for each additional topic.
+- Center the initial scroll position on the root when the canvas exceeds the viewport. Reserve vertical space for the tallest operation column, including one expanded row, gaps and title clearance. Grow the scrollable canvas so the first and last rows remain reachable.
+- Keep one root connector per topic. Mirror the active fan from the outward card midpoint to the nearest operation edges. Layout and the SVG fan must still work if LeaderLine fails to load.
+- Validate unique topic IDs and globally unique operation IDs before rendering. Prefix new operation IDs with the topic ID; preserve existing Arrays IDs. Reuse the shared operation layer and scope events to the active topic.
+- Check desktop and short mobile layouts (e.g. 390 × 480) after rendering settles. Switch Arrays → Linked List → Arrays with an operation open, verify keyboard activation and internal scrolling, and check arrow endpoints after resize and scroll. Expect two root lines with LeaderLine loaded and 0/12/14 fan paths for closed/Arrays/Linked List.
+- Record only checks actually run. Distinguish snippet tests from browser tests, and local root hosting from repository-subpath verification.
 
 Establish reusable components and content structures before expanding the curriculum.
 
