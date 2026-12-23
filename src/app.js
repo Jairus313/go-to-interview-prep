@@ -1,9 +1,9 @@
 import { appConfig, applyCssConfig } from "./config/app-config.js";
 import { loadCurriculum } from "./data/curriculum-loader.js";
 import { ConnectorManager } from "./connectors/connector-manager.js";
-import { createOperationList } from "./components/operation-list.js";
-import { renderMindMap } from "./components/mind-map.js";
-import { getAppElements } from "./utils/dom.js";
+import { createOperationList } from "./components/operation-list.js?v=5";
+import { renderMindMap } from "./components/mind-map.js?v=5";
+import { getAppElements } from "./utils/dom.js?v=5";
 
 applyCssConfig();
 

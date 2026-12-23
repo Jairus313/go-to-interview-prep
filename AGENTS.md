@@ -183,7 +183,7 @@ DSA
 - Remove unnecessary horizontal shell margins from the expanded Arrays card and keep its content width aligned with the card.
 - Give expanded Arrays detail text a small, consistent left inset for readability while keeping the right edge flush with the card content area.
 - Keep the expanded Arrays card vertically compact with only a small top inset.
-- When Arrays is expanded, show Introduction, Types, and Complexity inside the Arrays widget.
+- When Arrays is expanded, show Introduction and Types in the card. Show Python and Complexity inside each operation.
 - Render those sections directly in the expanded Arrays widget; do not create a nested widget or second panel shell.
 - Branch the remaining Arrays operations outward as separate operation blocks.
 - Keep the vertical spacing between Arrays detail records consistent and controlled by the shared detail-panel styles.
@@ -280,7 +280,7 @@ Prioritize quick revision and conceptual clarity. Avoid unnecessarily long expla
 - Use Python 3 for implementations.
 - Use language-independent pseudocode.
 - Use readable variable and function names.
-- Show the full algorithm in Python snippets; do not replace core array operations with convenience methods such as `insert`, `append`, or `pop`.
+- Show the algorithm being taught explicitly. For Python dynamic arrays, use `append` and last-slot `pop()` for end operations or to grow/shrink by one slot. Show shifts explicitly instead of using `insert` or indexed `pop`.
 - Include syntax highlighting.
 - Highlight Python snippets locally with readable keyword, built-in, string, number, constant, and comment colors inspired by VS Code.
 - Preserve indentation and formatting.
@@ -292,6 +292,22 @@ Prioritize quick revision and conceptual clarity. Avoid unnecessarily long expla
 - Distinguish average, worst-case, and amortized complexity where applicable.
 
 All implementations must be logically correct and suitable for technical interview preparation.
+
+### Curriculum string formatting
+
+- Keep `src/data/curriculum.json` values as valid JSON strings; do not use Python-style triple-quoted raw strings such as `"""..."""`.
+- Use escaped whitespace sequences inside quoted values: `\n` for a newline, `\t` for a tab, and `\n\n` for a paragraph break.
+- Keep escaped sequences on one physical JSON line so the file remains valid JSON.
+- The curriculum loader parses these escapes, and the UI preserves them when rendering detail text, operation summaries, and Python code.
+
+### Review checklist for each new data structure
+
+- Name the representation and its invariants. For example, a linked list with a tail pointer must keep it in sync with the head when adding or removing the only node.
+- State operation preconditions, return values, mutation behavior and failure cases. Distinguish a missing result from a valid stored value. Keep examples, code and visualizations consistent.
+- Make snippets runnable with any required imports and shared definitions available to the reader. Define input sizes and account for lookup, traversal, copying, resizing and recursion where relevant. For example, distinguish unlinking a known node from finding its predecessor.
+- Review and run the actual curriculum snippets against expected results. Cover empty and singleton structures, duplicates, missing values, boundaries and invalid inputs where applicable. Check invariants after sequences of operations, including failed mutations.
+- Reuse the shared topic and operation renderers. Scope operation controls and connectors by topic so common names like Traversal can recur. Test switching between topics on wide and narrow screens: the previous branch should close without leaving stale details or arrows.
+- Match existing section headings and bold inline labels (for example, `Singly Linked List: description`). Keep descriptions at body weight and curriculum values free of HTML.
 
 ## 9. Interactive Visualizations
 
@@ -335,6 +351,7 @@ Start with two primary branches.
 - Types
 - Traversal
 - Access
+- Find Min / Max
 - Insertion
   - At beginning
   - At end
@@ -345,7 +362,8 @@ Start with two primary branches.
   - At index
 - Searching
 - Updating
-- Complexity analysis
+- Reverse in place
+- Complexity analysis within each operation
 
 ### Linked Lists
 
@@ -398,7 +416,7 @@ Do not assume a specific frontend framework. Inspect the existing repository bef
 - Keep reusable code organized by responsibility under `src/`: `components/`, `config/`, `connectors/`, `data/`, and `utils/`.
 - Keep curriculum data in `src/data/`; do not embed large content collections inside event-handling or connector code.
 - Keep `src/data/curriculum.json` as the canonical schema-driven source for root, topics, branch details, and outward operations.
-- Keep Introduction, Types, and Complexity as detail records inside their topic; do not duplicate them as outward operation widgets.
+- Keep topic-wide concepts such as Introduction and Types in topic details. Put operation-specific complexity in the operation’s `complexity` field, not a separate branch.
 - Validate curriculum JSON before rendering; adding a topic or operation should require data changes rather than UI rewrites.
 - Keep `src/data/curriculum.json` as the only curriculum source. Do not add fallback, bundled, or second hand-maintained curriculum data.
 - Keep layout, spacing, node dimensions, and connector behavior in `src/config/app-config.js`.

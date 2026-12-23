@@ -1,4 +1,5 @@
-import { highlightPython } from "../utils/highlight-python.js";
+import { highlightPython } from "../utils/highlight-python.js?v=5";
+import { decodeEscapedText } from "../utils/dom.js?v=5";
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (character) => ({
@@ -12,11 +13,11 @@ function escapeHtml(value) {
 
 function renderOperationDetail(field, value) {
   if (field === "code") {
-    return `<span class="operation-label">Python</span><code>${highlightPython(value)}</code>`;
+    return `<span class="operation-label">Python</span><code>${highlightPython(decodeEscapedText(value))}</code>`;
   }
 
   if (field === "complexity") {
-    return `<span class="operation-label">Complexity</span><span>${escapeHtml(value)}</span>`;
+    return `<span class="operation-label">Complexity</span><span>${escapeHtml(decodeEscapedText(value))}</span>`;
   }
 
   return "";
@@ -27,7 +28,7 @@ export function createOperationList(container, operations) {
     `<button class="operation-node" type="button" data-operation-id="${operation.id}" aria-expanded="false">
       <strong class="operation-title">${operation.title}</strong>
       <span class="operation-details" hidden>
-        <span>${escapeHtml(operation.summary)}</span>
+        <span>${escapeHtml(decodeEscapedText(operation.summary))}</span>
         ${Object.entries(operation)
           .filter(([field]) => field === "complexity" || field === "code")
           .map(([field, value]) => renderOperationDetail(field, value))

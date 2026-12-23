@@ -10,8 +10,8 @@ function escapeHtml(value) {
 
 export function highlightPython(source) {
   const tokenPattern = /(#.*$|"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b\d+(?:\.\d+)?\b|[A-Za-z_]\w*)/gm;
-  const keywords = new Set(["and", "as", "break", "class", "continue", "def", "elif", "else", "for", "from", "if", "import", "in", "is", "not", "or", "pass", "return", "while", "with", "yield"]);
-  const builtins = new Set(["len", "range", "print", "enumerate", "list"]);
+  const keywords = new Set(["and", "as", "break", "class", "continue", "def", "elif", "else", "for", "from", "if", "import", "in", "is", "not", "or", "pass", "raise", "return", "while", "with", "yield"]);
+  const builtins = new Set(["IndexError", "len", "range", "print", "enumerate", "list"]);
   const constants = new Set(["True", "False", "None"]);
   let output = "";
   let cursor = 0;

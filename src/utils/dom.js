@@ -12,3 +12,18 @@ export function getAppElements(documentRef = document) {
     operationConnectors: documentRef.querySelector("#operationConnectors"),
   });
 }
+
+export function decodeEscapedText(value) {
+  return String(value).replace(/\\(u[0-9a-fA-F]{4}|[nrtbfv])/g, (match, escape) => {
+    if (escape.startsWith("u")) return String.fromCodePoint(Number.parseInt(escape.slice(1), 16));
+
+    return {
+      n: "\n",
+      r: "\r",
+      t: "\t",
+      b: "\b",
+      f: "\f",
+      v: "\v",
+    }[escape];
+  });
+}
