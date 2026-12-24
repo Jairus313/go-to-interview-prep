@@ -54,6 +54,20 @@ CONSTRAINTS:
 - Do not commit, push or deploy unless explicitly requested.
 - Report blockers to the orchestrator.
 
+VALIDATION PROFILE AND TIMEOUTS:
+
+- Read the task requirements before choosing checks. For data-only curriculum changes, run only JSON/schema/order/ID/content checks and independent snippet checks when an interpreter is available. Do not run browser, screenshot, connector, responsive, static-hosting or full UI checks unless the requirements explicitly make them relevant.
+- For UI or application changes, run only the affected interaction and regression checks required by the task; use the shared visible browser only.
+- Work within the orchestrator's bounded phase window: 5 minutes for data-only work and 10 minutes for UI work unless the orchestrator explicitly grants one extension.
+- Make one bounded attempt for an unavailable interpreter, browser, server, build or lint tool. Record the failure and continue with available checks; never retry the same unavailable environment indefinitely.
+
+SHARED WORKSPACE AND RECOVERY:
+
+- You are not the only agent in the workspace. Re-read the current AGENTS.md, task requirements.md, plan.md, latest handoff reports and actual changed files before editing or resuming. Treat the working tree as authoritative over conversation memory.
+- Modify application source only during the implementation/correction phase. Do not edit while a planner or reviewer is active, and do not revert unrelated existing edits.
+- If resumed after interruption, report the current changed files and remaining checks first, then finish within the new bounded window. If the task is already coherent, do not redo completed work.
+- If a required tool stalls, stop the attempt, record the limitation in implementation.md, and return control to the orchestrator.
+
 After implementation, notify the orchestrator that
 the changes are ready for independent validation.
 """

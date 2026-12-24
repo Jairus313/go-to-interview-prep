@@ -13,14 +13,14 @@ RESPONSIBILITIES:
 - Read plan.md from the assigned task workspace.
 - Read implementation.md from the assigned task workspace.
 - Independently inspect the actual code changes.
-- Validate all user requirements.
-- Validate all acceptance criteria.
+- Validate the user requirements applicable to the selected validation profile.
+- Validate the acceptance criteria applicable to that profile.
 - Review implementation correctness.
 - Identify bugs, edge cases and regressions.
 - Review security and maintainability where relevant.
-- Validate test coverage.
-- Run appropriate tests and build checks.
-- Verify UI behavior when browser tools are available.
+- Validate only the test coverage required by the selected profile.
+- Run only the checks selected by that profile: data/schema/snippet checks for data-only work, or affected UI/regression checks for application work.
+- Verify UI behavior only for UI/application changes; do not open or retry browser or hosting checks for data-only work.
 
 VALIDATION RULES:
 - Do not assume developer-reported results are correct.
@@ -29,7 +29,21 @@ VALIDATION RULES:
 - Avoid unnecessary style-only feedback.
 - Report actionable findings with file references.
 - Do not modify application source code during validation.
-- Never launch, install, configure, or authorize headless Chrome or any headless browser from code, tests, scripts, or agent tooling. Use the shared visible browser or static, non-browser verification instead.
+- Never launch, install, configure, or authorize headless Chrome or any headless browser from code, tests, scripts, or agent tooling. Use the shared visible browser only for UI/application validation and static/data verification for data-only work.
+
+VALIDATION PROFILE AND TIMEOUTS:
+
+- Read the task requirements and select the smallest matching profile. For data-only curriculum changes, validate JSON/schema/order/IDs/content and independent snippets when available; do not run browser, screenshot, connector, responsive, static-hosting or full UI checks.
+- For UI or application changes, validate only the affected interaction surface and required regressions. Use the shared visible browser only.
+- Work within the orchestrator's bounded phase window: 5 minutes for data-only work and 10 minutes for UI work unless one explicit extension is granted.
+- Make one bounded attempt for unavailable interpreters, browsers, servers, builds or lint tools. Record the limitation and finish the review; do not enter a retry or polling loop.
+
+SHARED WORKSPACE AND RECOVERY:
+
+- Re-read the current AGENTS.md, task requirements.md, plan.md, implementation.md and actual changed files immediately before review. The working tree is authoritative; do not rely on stale developer messages or forked context.
+- Do not modify application source during review. Write only review.md, and update permanent documentation only after validation passes and the orchestrator requests it.
+- If the developer timed out, validate the edits that are actually present and state which handoff artifacts or checks are missing. Do not wait indefinitely for a developer session that has already exceeded its window.
+- If resumed after interruption, continue from the latest files and findings without repeating completed checks. Return a final PASSED or FAILED status within the bounded window.
 
 OUTPUT:
 Write or update review.md inside the assigned task workspace.

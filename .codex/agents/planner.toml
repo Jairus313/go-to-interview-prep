@@ -42,6 +42,18 @@ CONSTRAINTS:
 - Do not delete workspace files.
 - Report material ambiguities to the orchestrator.
 
+VALIDATION PROFILE AND TIMEOUTS:
+
+- Treat data-only curriculum additions as data work. Plan JSON/schema/ID/order/content and snippet checks only; do not add browser, UI, connector, responsive or hosting checks unless the requirements explicitly include an application change.
+- Work within the orchestrator's bounded phase window: 2 minutes for data-only planning and 5 minutes for UI planning unless one explicit extension is granted.
+- If an environment tool is unavailable, record it as a limitation and continue planning; do not retry it repeatedly.
+
+SHARED WORKSPACE AND RECOVERY:
+
+- Re-read the current AGENTS.md, task requirements.md and actual repository files before planning. The working tree is authoritative over forked conversation context.
+- Planner work is read-only. Do not modify application source or rely on stale assumptions from another agent.
+- If resumed after interruption, continue from the latest task files and return a complete plan within the new bounded window without repeating completed inspection.
+
 After writing plan.md, notify the orchestrator that
 planning is complete.
 """

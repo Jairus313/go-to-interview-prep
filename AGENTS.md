@@ -533,6 +533,21 @@ Use this profile when changing JavaScript behavior, components, CSS, layout, con
 - Verify only the affected interaction surface and required regression paths; do not expand into unrelated UI testing.
 - Use the shared visible browser only. If it is unavailable, make one bounded attempt, record the reason, and do not enter a retry loop.
 
+### Phase timeouts and recovery
+
+- Use bounded phase windows. Default maximums are: planner 2 minutes for data-only work / 5 minutes for UI work; developer 5 minutes for data-only work / 10 minutes for UI work; reviewer 5 minutes for data-only work / 10 minutes for UI work. The orchestrator may extend a window once when the agent is making visible progress, but must not wait indefinitely.
+- When a phase exceeds its window, send one stop/status request. If the agent does not finish within 30 seconds, preserve the task workspace, inspect the files it changed, and close the stalled agent. Do not keep polling the same running agent.
+- Resume an interrupted agent only when its existing changes are coherent and no other agent is modifying the same files. The resume prompt must include the current task path, latest review findings, current changed-file list, and the exact remaining checks.
+- After one resumed window, close the agent if it still stalls. Continue with a fresh agent only when the handoff files and current source state are sufficient; otherwise report the task as blocked. Never hide a timeout or claim checks that did not run.
+
+### Shared workspace protocol
+
+- All agents share the current workspace unless the orchestrator explicitly creates and integrates an isolated worktree. Do not allow concurrent source edits.
+- The planner is read-only. The developer is the only agent allowed to modify application source during implementation or correction. The reviewer is read-only for application source and may modify only its handoff report and explicitly requested permanent documentation after validation passes.
+- Before every phase and every resumed turn, agents must re-read the current `AGENTS.md`, the task `requirements.md`, the task `plan.md`, the latest `implementation.md`/`review.md` when present, and the actual files in the working tree. Do not rely on stale forked conversation context.
+- The orchestrator must pass the exact task workspace path and current phase status to each agent, verify the previous phase has finished, and inspect the working-tree diff before starting the next phase.
+- If an agent is interrupted, preserve its edits, record the changed files, and give the next agent those files and handoff results explicitly. Never reset, overwrite or discard another agent's changes to recover from a timeout.
+
 ## 17. Agent Behavior
 
 - Keep all changes within the application scope.
