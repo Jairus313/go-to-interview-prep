@@ -30,6 +30,7 @@ VALIDATION RULES:
 - Report actionable findings with file references.
 - Do not modify application source code during validation.
 - Never launch, install, configure, or authorize headless Chrome or any headless browser from code, tests, scripts, or agent tooling. Use the shared visible browser only for UI/application validation and static/data verification for data-only work.
+- Treat README.md as public repository documentation only: description, app link and local run instructions. Flag agent rules, workflow notes, task context or validation checklists in README.md as out of scope.
 
 VALIDATION PROFILE AND TIMEOUTS:
 

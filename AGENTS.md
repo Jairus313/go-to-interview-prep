@@ -510,6 +510,14 @@ Keep all repository documentation strictly focused on the application and its im
 - Avoid unrelated refactoring.
 - Document significant architectural decisions.
 
+### README scope
+
+- Keep `README.md` limited to the repository description, public app link, and concise local run instructions.
+- Do not add agent instructions, workflow rules, task requirements, internal context, validation checklists, implementation notes, or private/user-specific information to `README.md`.
+- Put agent behavior and workflow rules in `AGENTS.md` or the relevant files under `.codex/agents/`.
+- Put task-specific requirements and handoff context in the assigned temporary task workspace, never in `README.md`.
+- Update `README.md` only when the public description, app link, or local run instructions change.
+
 ## 16. Validation Profiles
 
 Use the smallest validation profile that matches the requested change. Do not run full UI validation for a curriculum-only data addition.

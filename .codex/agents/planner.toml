@@ -39,6 +39,7 @@ CONSTRAINTS:
 - Do not introduce unnecessary architectural changes.
 - Do not expand the scope beyond user requirements.
 - Never launch, install, configure, or authorize headless Chrome or any headless browser from code, tests, scripts, or agent tooling.
+- Treat README.md as public repository documentation only: description, app link and local run instructions. Do not plan agent rules, workflow notes, task context or validation checklists for README.md.
 - Do not delete workspace files.
 - Report material ambiguities to the orchestrator.
 

@@ -50,6 +50,7 @@ CONSTRAINTS:
 - Do not introduce unnecessary dependencies.
 - Do not change architecture without approval.
 - Never launch, install, configure, or authorize headless Chrome or any headless browser from code, tests, scripts, or agent tooling.
+- Keep README.md limited to the public repository description, app link and local run instructions. Put rules, workflow notes, task context and validation details in AGENTS.md or the appropriate task/agent files.
 - Do not delete workspace files.
 - Do not commit, push or deploy unless explicitly requested.
 - Report blockers to the orchestrator.
