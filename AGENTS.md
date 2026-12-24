@@ -510,7 +510,30 @@ Keep all repository documentation strictly focused on the application and its im
 - Avoid unrelated refactoring.
 - Document significant architectural decisions.
 
-## 16. Agent Behavior
+## 16. Validation Profiles
+
+Use the smallest validation profile that matches the requested change. Do not run full UI validation for a curriculum-only data addition.
+
+### Data-only changes
+
+Use this profile when the change is limited to `src/data/curriculum.json` or another canonical content file and does not modify renderers, layout, connectors, interaction logic, styles or hosting configuration.
+
+- Validate JSON parsing, schema shape, required fields, topic and operation IDs, ordering, field ordering and content restrictions.
+- Validate the changed snippets independently when an available interpreter can run them. Cover the data structure’s requested contracts, edge cases and complexity strings.
+- Confirm existing curriculum entries are unchanged and the new content uses the shared schema/renderers.
+- Do not run browser, screenshot, connector, responsive-layout, static-hosting, or full application interaction checks for a data-only change unless the data change exposes a specific schema/rendering risk.
+- Do not repeatedly attempt unavailable interpreters, browsers, servers or build tools. Make one bounded attempt when relevant, record the environment limitation, and continue with available static/data checks.
+- Report UI and browser validation as not run; the user will perform the application-level testing round.
+
+### UI or application changes
+
+Use this profile when changing JavaScript behavior, components, CSS, layout, connectors, hosting, accessibility or interaction contracts.
+
+- Run the relevant browser, responsive, connector, scroll, keyboard and static-hosting checks in addition to data checks.
+- Verify only the affected interaction surface and required regression paths; do not expand into unrelated UI testing.
+- Use the shared visible browser only. If it is unavailable, make one bounded attempt, record the reason, and do not enter a retry loop.
+
+## 17. Agent Behavior
 
 - Keep all changes within the application scope.
 - Prioritize revision usability and technical accuracy.
@@ -522,7 +545,7 @@ Keep all repository documentation strictly focused on the application and its im
 - Report verification results accurately.
 - Ask for clarification when requirements materially conflict.
 
-## 17. Core Product Philosophy
+## 18. Core Product Philosophy
 
 Open the website.
 Explore the mind map.
@@ -570,6 +593,8 @@ Before spawning any agents:
 4. Include relevant constraints, scope and acceptance criteria.
 5. Preserve the original requirements throughout the workflow.
 6. Pass the exact task workspace path to every participating agent.
+
+`.codex/workspace/pending.md` is the user's personal task-tracking file. It is not an agent handoff artifact. Agents must not inspect, edit, reprioritize, complete, or otherwise manage `pending.md` unless the user explicitly asks them to use or modify it in the current request. Do not copy its items into `requirements.md`, `plan.md`, or application documentation without explicit user direction.
 
 The task workspace contains:
 
