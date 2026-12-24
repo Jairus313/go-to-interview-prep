@@ -255,6 +255,16 @@ Widget scrolling must not unintentionally pan or zoom the underlying canvas.
 
 - Contain wheel scrolling inside Arrays and operation widgets so the canvas does not pan when the cursor is over widget content.
 
+### Expansion Camera and Layout Reflow Rules
+
+- Treat topic and operation expansion as layout reflow: rendered card height can change the canvas height, recenter topic slots, and move the selected widget after the click.
+- Capture the activated topic or operation before mutating its expanded state, then run camera correction only after the connector/layout update has completed. Never measure the target before `positionTopics()` and `positionOperations()` have settled.
+- After expansion, pan only the `.canvas-shell` scroll container to keep the activated widget visible. Do not write window/document scroll positions, call `scrollIntoView()`, or use a transform as a camera substitute.
+- Prioritize the clicked/opened widget. Keep the associated topic card and nearby operation widgets visible only when they fit in the viewport; on narrow screens, preserve the selected widget and leave the remaining branch reachable through manual panning.
+- Guard delayed camera corrections with the current topic, operation identity, expansion/ARIA state, layer membership and a generation token. A newer activation, topic switch, or explicit manual pan must invalidate older corrections.
+- Font loading and resize settling may cause a second reflow. Allow one bounded, generation-guarded correction after `document.fonts.ready`, but never start an unbounded reveal loop or override newer user navigation.
+- Keep connector refresh separate from camera correction: scrolling and resizing may reposition connectors, but must not start a new reveal or pull the user back to an old target.
+
 ## 7. Topic Content Structure
 
 Each topic should include relevant sections from:

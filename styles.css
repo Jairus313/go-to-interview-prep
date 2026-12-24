@@ -70,10 +70,16 @@ button {
 }
 
 .canvas-shell {
-  min-height: 100vh;
+  height: 100vh;
+  min-height: 0;
   padding: clamp(12px, 2vw, 28px);
   overflow: auto;
+  overflow-anchor: none;
   background: linear-gradient(145deg, #f5f9ff 0%, #eaf4ff 48%, #e7f1fc 100%);
+}
+
+@supports (height: 100dvh) {
+  .canvas-shell { height: 100dvh; }
 }
 
 .canvas {

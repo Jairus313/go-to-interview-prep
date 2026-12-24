@@ -139,9 +139,10 @@ export class ConnectorManager {
     });
   }
 
-  schedule() {
+  schedule(postUpdate) {
     requestAnimationFrame(() => {
       this.update();
+      postUpdate?.();
       requestAnimationFrame(() => this.lines.forEach((line) => line.position()));
     });
   }
