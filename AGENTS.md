@@ -542,6 +542,7 @@ Use this profile when changing JavaScript behavior, components, CSS, layout, con
 
 ### Shared workspace protocol
 
+- `.codex/workspace/user/` is permanently user-owned context, not an agent task workspace. Agents and the orchestrator must not inspect, edit, summarize, reprioritize, copy from, create handoffs in, or otherwise manage any file beneath it unless the user explicitly requests that exact action in the current request.
 - All agents share the current workspace unless the orchestrator explicitly creates and integrates an isolated worktree. Do not allow concurrent source edits.
 - The planner is read-only. The developer is the only agent allowed to modify application source during implementation or correction. The reviewer is read-only for application source and may modify only its handoff report and explicitly requested permanent documentation after validation passes.
 - Before every phase and every resumed turn, agents must re-read the current `AGENTS.md`, the task `requirements.md`, the task `plan.md`, the latest `implementation.md`/`review.md` when present, and the actual files in the working tree. Do not rely on stale forked conversation context.
@@ -610,6 +611,8 @@ Before spawning any agents:
 6. Pass the exact task workspace path to every participating agent.
 
 `.codex/workspace/pending.md` is the user's personal task-tracking file. It is not an agent handoff artifact. Agents must not inspect, edit, reprioritize, complete, or otherwise manage `pending.md` unless the user explicitly asks them to use or modify it in the current request. Do not copy its items into `requirements.md`, `plan.md`, or application documentation without explicit user direction.
+
+`.codex/workspace/user/` is the user's private context folder. It is not part of the agent workflow and must be excluded from task discovery, context loading, handoffs, validation, and cleanup unless the user explicitly asks an agent to work on a specific file there.
 
 The task workspace contains:
 
@@ -701,10 +704,10 @@ For every normally completed task, regardless of whether the final result is PAS
 3. Prepare the final task summary before deleting handoff artifacts.
 4. Verify the exact task workspace path belongs to `.codex/workspace/`.
 5. Delete only the current task's temporary workspace directory and its contents.
-6. Verify that the current task workspace no longer exists.
+6. Verify that the current task workspace no longer exists. Never delete or inspect `.codex/workspace/user/` as part of cleanup.
 7. Report the cleanup result in the final summary.
 
-If no other tasks are active, `.codex/workspace/` must contain no files or directories after cleanup.
+If no other tasks are active, `.codex/workspace/` must contain no agent task files or directories after cleanup; `.codex/workspace/user/` is an explicit permanent exception.
 
 Never delete:
 

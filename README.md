@@ -12,44 +12,6 @@ It is intentionally a revision tool rather than a learning-management system: it
 
 [Open the DSA Revision Map on GitHub Pages](https://jairus313.github.io/go-to-interview-prep/)
 
-## Project structure
-
-```text
-.
-├── index.html                 # Static document shell and canvas layers
-├── styles.css                 # Presentation styles and CSS design tokens
-├── assets/
-│   └── fonts/                  # Downloaded local Roboto font files
-└── src/
-    ├── app.js                 # Application composition and event wiring
-    ├── config/
-    │   └── app-config.js      # Layout, spacing, sizing, and connector config
-    ├── connectors/
-    │   └── connector-manager.js
-    ├── components/
-    │   └── operation-list.js
-    ├── data/
-    │   ├── curriculum.json    # Canonical curriculum schema and content
-    │   └── curriculum-loader.js
-    └── utils/
-        ├── dom.js
-        └── highlight-python.js
-```
-
-## Architecture notes
-
-- Curriculum content is data-driven and kept separate from rendering logic. Add new topics and operations in `src/data/curriculum.json`.
-- Topic placement follows the order of `topics` in `src/data/curriculum.json`. For `n` topics, the first `ceil(n/2)` go on the left and the rest go on the right. Each side gets evenly spaced slots starting at 0 in JSON order.
-- `src/data/curriculum.json` is the single curriculum source. The app fetches it at runtime, so content changes take effect on the next page reload without synchronizing another data file.
-- Because Chrome blocks JSON fetches from `file://` pages, run the project through a local static server for development and use GitHub Pages for production previews.
-- The JSON schema contains `root`, `topics`, `details`, and `operations`; inline details own their text and complexity, with optional Python code when useful, while operations contain only outward widget content.
-- `src/config/app-config.js` is the source of truth for canvas minimum width, branch gaps, operation sizing, and connector behavior.
-- `styles.css` consumes the same values through CSS custom properties so layout tuning is centralized rather than duplicated across components.
-- `ConnectorManager` owns LeaderLine root connections, SVG operation fan paths, resize updates, and scroll updates.
-- `operation-list.js` is reusable for any operation collection with the same content shape.
-- Python code highlighting is local and dependency-free.
-- The app remains static and GitHub Pages compatible.
-
 ## Local verification
 
 Serve the project directory with any static server, then open the server URL, for example:
