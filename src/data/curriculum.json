@@ -532,6 +532,189 @@
           "complexity": "Time: O(1)\nAuxiliary space: O(1)"
         }
       ]
+    },
+    {
+      "id": "hash-map",
+      "title": "Hash Map",
+      "details": [
+        {
+          "id": "introduction",
+          "title": "Introduction",
+          "text": "A hash map is a data structure that stores key-value pairs and uses a hash function to determine where keys are stored. It provides efficient lookup, insertion and deletion using unique, hashable keys."
+        },
+        {
+          "id": "types",
+          "title": "Types",
+          "text": "Separate Chaining: Stores multiple entries associated with the same hash table bucket in a secondary collection.\nOpen Addressing: Resolves collisions by probing for another available slot within the hash table."
+        }
+      ],
+      "operations": [
+        {
+          "id": "hash-map-insert",
+          "title": "Insert",
+          "summary": "Insert a key-value pair into the hash map. If the key already exists, replace its associated value.",
+          "code": "class HashMap:\n\tdef __init__(self):\n\t\tself.map = {}\n\n\tdef insert(self, key, value):\n\t\tself.map[key] = value",
+          "complexity": "Average amortized time: O(1)\nWorst-case time: O(n)\nAuxiliary space: O(1), excluding internal resizing"
+        },
+        {
+          "id": "hash-map-access",
+          "title": "Access",
+          "summary": "Retrieve the value associated with a specified key. Raise KeyError if the key does not exist.",
+          "code": "class HashMap:\n\tdef __init__(self):\n\t\tself.map = {}\n\n\tdef access(self, key):\n\t\tif key not in self.map:\n\t\t\traise KeyError(\"Key not found\")\n\n\t\treturn self.map[key]",
+          "complexity": "Average-case time: O(1)\nWorst-case time: O(n)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "hash-map-update",
+          "title": "Update",
+          "summary": "Replace the value associated with an existing key without inserting a new key.",
+          "code": "class HashMap:\n\tdef __init__(self):\n\t\tself.map = {}\n\n\tdef update(self, key, value):\n\t\tif key not in self.map:\n\t\t\traise KeyError(\"Key not found\")\n\n\t\tself.map[key] = value",
+          "complexity": "Average-case time: O(1)\nWorst-case time: O(n)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "hash-map-delete",
+          "title": "Delete",
+          "summary": "Remove a key-value pair from the hash map using its key.",
+          "code": "class HashMap:\n\tdef __init__(self):\n\t\tself.map = {}\n\n\tdef delete(self, key):\n\t\tif key not in self.map:\n\t\t\traise KeyError(\"Key not found\")\n\n\t\tdel self.map[key]",
+          "complexity": "Average-case time: O(1)\nWorst-case time: O(n)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "hash-map-search-key",
+          "title": "Search · Key",
+          "summary": "Determine whether a specified key exists in the hash map.",
+          "code": "class HashMap:\n\tdef __init__(self):\n\t\tself.map = {}\n\n\tdef search_key(self, key):\n\t\treturn key in self.map",
+          "complexity": "Average-case time: O(1)\nWorst-case time: O(n)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "hash-map-search-value",
+          "title": "Search · Value",
+          "summary": "Determine whether a specified value exists by examining the stored values.",
+          "code": "class HashMap:\n\tdef __init__(self):\n\t\tself.map = {}\n\n\tdef search_value(self, target):\n\t\tfor value in self.map.values():\n\t\t\tif value == target:\n\t\t\t\treturn True\n\n\t\treturn False",
+          "complexity": "Best-case time: O(1)\nWorst-case time: O(n)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "hash-map-traversal",
+          "title": "Traversal",
+          "summary": "Visit every key-value pair in the hash map, yielding each pair sequentially.",
+          "code": "class HashMap:\n\tdef __init__(self):\n\t\tself.map = {}\n\n\tdef traverse(self):\n\t\tfor key, value in self.map.items():\n\t\t\tyield key, value",
+          "complexity": "Time: O(n) for complete traversal under normal conditions\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "hash-map-is-empty",
+          "title": "Is Empty",
+          "summary": "Determine whether the hash map contains any key-value pairs.",
+          "code": "class HashMap:\n\tdef __init__(self):\n\t\tself.map = {}\n\n\tdef is_empty(self):\n\t\treturn len(self.map) == 0",
+          "complexity": "Time: O(1)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "hash-map-size",
+          "title": "Size",
+          "summary": "Return the total number of key-value pairs currently stored in the hash map.",
+          "code": "class HashMap:\n\tdef __init__(self):\n\t\tself.map = {}\n\n\tdef size(self):\n\t\treturn len(self.map)",
+          "complexity": "Time: O(1)\nAuxiliary space: O(1)"
+        }
+      ]
+    },
+    {
+      "id": "hash-set",
+      "title": "Hash Set",
+      "details": [
+        {
+          "id": "introduction",
+          "title": "Introduction",
+          "text": "A hash set is a data structure that stores unique, hashable elements using a hash table. It provides efficient insertion, deletion and membership checking without maintaining key-value pairs."
+        },
+        {
+          "id": "types",
+          "title": "Types",
+          "text": "Mutable Hash Set: Supports adding and removing elements after creation, represented by Python's set.\nImmutable Hash Set: Does not allow modification after creation, represented by Python's frozenset."
+        }
+      ],
+      "operations": [
+        {
+          "id": "hash-set-add",
+          "title": "Add",
+          "summary": "Insert an element into the hash set. If the element already exists, the set remains unchanged.",
+          "code": "class HashSet:\n\tdef __init__(self):\n\t\tself.data = set()\n\n\tdef add(self, value):\n\t\tself.data.add(value)",
+          "complexity": "Average amortized time: O(1)\nWorst-case time: O(n)\nAuxiliary space: O(1), excluding internal resizing"
+        },
+        {
+          "id": "hash-set-remove",
+          "title": "Remove",
+          "summary": "Remove a specified element from the hash set. Raise KeyError if the element does not exist.",
+          "code": "class HashSet:\n\tdef __init__(self):\n\t\tself.data = set()\n\n\tdef remove(self, value):\n\t\tif value not in self.data:\n\t\t\traise KeyError(\"Value not found\")\n\n\t\tself.data.remove(value)",
+          "complexity": "Average-case time: O(1)\nWorst-case time: O(n)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "hash-set-searching",
+          "title": "Searching",
+          "summary": "Determine whether a specified element exists in the hash set.",
+          "code": "class HashSet:\n\tdef __init__(self):\n\t\tself.data = set()\n\n\tdef search(self, value):\n\t\treturn value in self.data",
+          "complexity": "Average-case time: O(1)\nWorst-case time: O(n)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "hash-set-traversal",
+          "title": "Traversal",
+          "summary": "Visit every unique element in the hash set without relying on a particular order.",
+          "code": "class HashSet:\n\tdef __init__(self):\n\t\tself.data = set()\n\n\tdef traverse(self):\n\t\tfor value in self.data:\n\t\t\tyield value",
+          "complexity": "Time: O(n) for complete traversal under normal conditions\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "hash-set-union",
+          "title": "Union",
+          "summary": "Return a new set containing all unique elements from both sets.",
+          "code": "class HashSet:\n\tdef __init__(self):\n\t\tself.data = set()\n\n\tdef union(self, other):\n\t\treturn self.data.union(other)",
+          "complexity": "Average-case time: O(n + m)\nAssumptions: n is the current set size and m is the other set size; normal hash distribution and constant-time hashing and equality operations\nResult storage: O(n + m), including the new result set\nWorking auxiliary space: O(1), excluding result storage and internal resizing"
+        },
+        {
+          "id": "hash-set-intersection",
+          "title": "Intersection",
+          "summary": "Return a new set containing only elements present in both sets.",
+          "code": "class HashSet:\n\tdef __init__(self):\n\t\tself.data = set()\n\n\tdef intersection(self, other):\n\t\treturn self.data.intersection(other)",
+          "complexity": "Average-case time: O(min(n, m))\nAssumptions: n is the current set size and m is the other set size; normal hash distribution and constant-time hashing and equality operations\nResult storage: O(min(n, m)), including the new result set\nWorking auxiliary space: O(1), excluding result storage and internal resizing"
+        },
+        {
+          "id": "hash-set-difference",
+          "title": "Difference",
+          "summary": "Return a new set containing elements present in the current set but not in the other set.",
+          "code": "class HashSet:\n\tdef __init__(self):\n\t\tself.data = set()\n\n\tdef difference(self, other):\n\t\treturn self.data.difference(other)",
+          "complexity": "Average-case time: O(n)\nAssumptions: n is the current set size and m is the other set size; normal hash distribution and constant-time hashing and equality operations\nResult storage: O(n), including the new result set\nWorking auxiliary space: O(1), excluding result storage and internal resizing"
+        },
+        {
+          "id": "hash-set-symmetric-difference",
+          "title": "Symmetric Difference",
+          "summary": "Return a new set containing elements present in either set but not in both.",
+          "code": "class HashSet:\n\tdef __init__(self):\n\t\tself.data = set()\n\n\tdef symmetric_difference(self, other):\n\t\treturn self.data.symmetric_difference(other)",
+          "complexity": "Average-case time: O(n + m)\nAssumptions: n is the current set size and m is the other set size; normal hash distribution and constant-time hashing and equality operations\nResult storage: O(n + m), including the new result set\nWorking auxiliary space: O(1), excluding result storage and internal resizing"
+        },
+        {
+          "id": "hash-set-subset",
+          "title": "Subset",
+          "summary": "Determine whether every element in the current set also exists in the other set.",
+          "code": "class HashSet:\n\tdef __init__(self):\n\t\tself.data = set()\n\n\tdef is_subset(self, other):\n\t\treturn self.data.issubset(other)",
+          "complexity": "Average-case time: O(n)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "hash-set-disjoint",
+          "title": "Disjoint",
+          "summary": "Determine whether two sets contain no common elements.",
+          "code": "class HashSet:\n\tdef __init__(self):\n\t\tself.data = set()\n\n\tdef is_disjoint(self, other):\n\t\treturn self.data.isdisjoint(other)",
+          "complexity": "Best-case time: O(1)\nAverage-case upper bound: O(min(n, m))\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "hash-set-is-empty",
+          "title": "Is Empty",
+          "summary": "Determine whether the hash set contains any elements.",
+          "code": "class HashSet:\n\tdef __init__(self):\n\t\tself.data = set()\n\n\tdef is_empty(self):\n\t\treturn len(self.data) == 0",
+          "complexity": "Time: O(1)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "hash-set-size",
+          "title": "Size",
+          "summary": "Return the total number of unique elements currently stored in the hash set.",
+          "code": "class HashSet:\n\tdef __init__(self):\n\t\tself.data = set()\n\n\tdef size(self):\n\t\treturn len(self.data)",
+          "complexity": "Time: O(1)\nAuxiliary space: O(1)"
+        }
+      ]
     }
   ]
 }
