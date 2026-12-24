@@ -150,6 +150,7 @@ DSA
 - Let the canvas grow when the viewport is too narrow to preserve widget spacing; use scrolling rather than pushing widgets into each other or clipping them.
 - Reposition the map and its connectors when the viewport changes so content is not clipped at responsive widths.
 - Keep the "Data Structures and Algorithms" root widget centered in the canvas at all viewport sizes.
+- Distribute topic widgets in symmetric rows around the centered root: calculate row offsets around zero for each branch side instead of stacking every topic below the root. Keep the layout generic for odd and even topic counts.
 - Expand the canvas to the minimum width required by the fixed operation, topic, and root spacing before allowing horizontal scrolling.
 - Size the canvas in both dimensions from the rendered topic cards and active operation column; the canvas must contain every widget, connector endpoint and expanded operation before scrolling is offered.
 
@@ -213,9 +214,22 @@ Connectors must update dynamically when nodes are repositioned.
 - Reposition connectors on resize and after branches expand or collapse.
 - Reposition all connectors during canvas and window scrolling so they remain attached to widget edges.
 - Connector paths must terminate at widget edges and must not overlap widget content.
+- Give same-side root connectors distinct stable routes or socket gravity so they do not overlap unnecessarily; keep connector routing independent from widget placement and provide a non-LeaderLine fallback when needed.
 - Keep the operation fan’s shared hub centered on the left edge of the Arrays card; do not draw a visible trunk outside the card.
 - Use smooth, symmetric SVG Bézier curves from the shared Arrays-edge hub to the operation blocks, with arrowheads at the operation destinations.
 - Preserve connector geometry while widgets remain fixed; allow the canvas to grow or scroll instead of shifting nodes to make room.
+
+### Layout and connector invariants
+
+- Generate topic rows from centered offsets around zero for each side; never assume the first topic belongs on the root's horizontal row or hardcode a topic count.
+- Size canvas height from the largest centered row extent and any active operation column so top and bottom rows, connector endpoints and expanded content remain reachable.
+- Size the initial canvas width from the rendered root and collapsed topic cards only; add the outward operation-column extent only while the operation layer is visibly populated with rendered widgets. Do not reserve operation space on the first view.
+- When the active operation branch is asymmetric, size both canvas sides from the larger branch extent so the centered root never pushes the active operation column outside the canvas boundary.
+- Route each root-to-topic connector monotonically from the root edge to the matching topic edge so same-side branches preserve row order and do not cross widgets. Provide an SVG fallback when LeaderLine is unavailable.
+- When several LeaderLine branches leave the same root edge, use stable point anchors distributed across that edge; do not let every branch originate from one shared pixel or rely on gravity alone to create separation.
+- When the product requests a single shared root hub, use one SVG Bézier hub at the root edge for the multi-topic fan and distribute the control points evenly to the ordered widget endpoints; do not combine multiple point anchors with that shared-hub mode.
+- Use one shared hub and horizontal tangents for every branch in a root fan; let the ordered endpoint distance create the natural outer-row arcs without pinching the inner branches.
+- Keep outer root branches continuously curved by using bounded, distance-aware vertical control points; never allow a long straight segment between the shared hub and an outer widget.
 
 ## 6. Floating Revision Widgets
 
@@ -436,6 +450,7 @@ Do not assume a specific frontend framework. Inspect the existing repository bef
 - Use CSS custom properties in `styles.css` for values supplied by the centralized layout configuration.
 - Do not reintroduce a root-level monolithic `app.js` or duplicate the same logic across modules.
 - Preserve the current interaction contract during refactors: Arrays expands in place, operations expand in place, only one operation is open at a time, and connectors remain attached after resize or scroll.
+- When changing a module loaded with a query-string cache key, bump that module's version in its import/reference so the browser cannot keep running stale layout or connector code.
 - Run the app through a local static server during development; direct `file://` loading cannot fetch the canonical JSON in Chrome.
 
 ## 12. State Management
@@ -510,6 +525,14 @@ Keep all repository documentation strictly focused on the application and its im
 - Avoid unrelated refactoring.
 - Document significant architectural decisions.
 
+### README scope
+
+- Keep `README.md` limited to the repository description, public app link, and concise local run instructions.
+- Do not add agent instructions, workflow rules, task requirements, internal context, validation checklists, implementation notes, or private/user-specific information to `README.md`.
+- Put agent behavior and workflow rules in `AGENTS.md` or the relevant files under `.codex/agents/`.
+- Put task-specific requirements and handoff context in the assigned temporary task workspace, never in `README.md`.
+- Update `README.md` only when the public description, app link, or local run instructions change.
+
 ## 16. Validation Profiles
 
 Use the smallest validation profile that matches the requested change. Do not run full UI validation for a curriculum-only data addition.
@@ -542,6 +565,7 @@ Use this profile when changing JavaScript behavior, components, CSS, layout, con
 
 ### Shared workspace protocol
 
+- `.codex/workspace/user/` is permanently user-owned context, not an agent task workspace. Agents and the orchestrator must not inspect, edit, summarize, reprioritize, copy from, create handoffs in, or otherwise manage any file beneath it unless the user explicitly requests that exact action in the current request.
 - All agents share the current workspace unless the orchestrator explicitly creates and integrates an isolated worktree. Do not allow concurrent source edits.
 - The planner is read-only. The developer is the only agent allowed to modify application source during implementation or correction. The reviewer is read-only for application source and may modify only its handoff report and explicitly requested permanent documentation after validation passes.
 - Before every phase and every resumed turn, agents must re-read the current `AGENTS.md`, the task `requirements.md`, the task `plan.md`, the latest `implementation.md`/`review.md` when present, and the actual files in the working tree. Do not rely on stale forked conversation context.
@@ -610,6 +634,8 @@ Before spawning any agents:
 6. Pass the exact task workspace path to every participating agent.
 
 `.codex/workspace/pending.md` is the user's personal task-tracking file. It is not an agent handoff artifact. Agents must not inspect, edit, reprioritize, complete, or otherwise manage `pending.md` unless the user explicitly asks them to use or modify it in the current request. Do not copy its items into `requirements.md`, `plan.md`, or application documentation without explicit user direction.
+
+`.codex/workspace/user/` is the user's private context folder. It is not part of the agent workflow and must be excluded from task discovery, context loading, handoffs, validation, and cleanup unless the user explicitly asks an agent to work on a specific file there.
 
 The task workspace contains:
 
@@ -701,10 +727,10 @@ For every normally completed task, regardless of whether the final result is PAS
 3. Prepare the final task summary before deleting handoff artifacts.
 4. Verify the exact task workspace path belongs to `.codex/workspace/`.
 5. Delete only the current task's temporary workspace directory and its contents.
-6. Verify that the current task workspace no longer exists.
+6. Verify that the current task workspace no longer exists. Never delete or inspect `.codex/workspace/user/` as part of cleanup.
 7. Report the cleanup result in the final summary.
 
-If no other tasks are active, `.codex/workspace/` must contain no files or directories after cleanup.
+If no other tasks are active, `.codex/workspace/` must contain no agent task files or directories after cleanup; `.codex/workspace/user/` is an explicit permanent exception.
 
 Never delete:
 

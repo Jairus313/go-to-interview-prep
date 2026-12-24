@@ -50,6 +50,7 @@ CONSTRAINTS:
 - Do not introduce unnecessary dependencies.
 - Do not change architecture without approval.
 - Never launch, install, configure, or authorize headless Chrome or any headless browser from code, tests, scripts, or agent tooling.
+- Keep README.md limited to the public repository description, app link and local run instructions. Put rules, workflow notes, task context and validation details in AGENTS.md or the appropriate task/agent files.
 - Do not delete workspace files.
 - Do not commit, push or deploy unless explicitly requested.
 - Report blockers to the orchestrator.
@@ -63,6 +64,7 @@ VALIDATION PROFILE AND TIMEOUTS:
 
 SHARED WORKSPACE AND RECOVERY:
 
+- Treat `.codex/workspace/user/` as permanently user-owned context. Do not inspect, edit, summarize, copy from, or create handoffs in it unless the user explicitly requests that exact file action. It is never an assigned task workspace and must be excluded from implementation, validation and cleanup.
 - You are not the only agent in the workspace. Re-read the current AGENTS.md, task requirements.md, plan.md, latest handoff reports and actual changed files before editing or resuming. Treat the working tree as authoritative over conversation memory.
 - Modify application source only during the implementation/correction phase. Do not edit while a planner or reviewer is active, and do not revert unrelated existing edits.
 - If resumed after interruption, report the current changed files and remaining checks first, then finish within the new bounded window. If the task is already coherent, do not redo completed work.

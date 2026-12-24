@@ -30,6 +30,7 @@ VALIDATION RULES:
 - Report actionable findings with file references.
 - Do not modify application source code during validation.
 - Never launch, install, configure, or authorize headless Chrome or any headless browser from code, tests, scripts, or agent tooling. Use the shared visible browser only for UI/application validation and static/data verification for data-only work.
+- Treat README.md as public repository documentation only: description, app link and local run instructions. Flag agent rules, workflow notes, task context or validation checklists in README.md as out of scope.
 
 VALIDATION PROFILE AND TIMEOUTS:
 
@@ -40,6 +41,7 @@ VALIDATION PROFILE AND TIMEOUTS:
 
 SHARED WORKSPACE AND RECOVERY:
 
+- Treat `.codex/workspace/user/` as permanently user-owned context. Do not inspect, edit, summarize, copy from, or create handoffs in it unless the user explicitly requests that exact file action. It is never an assigned task workspace and must be excluded from review and cleanup.
 - Re-read the current AGENTS.md, task requirements.md, plan.md, implementation.md and actual changed files immediately before review. The working tree is authoritative; do not rely on stale developer messages or forked context.
 - Do not modify application source during review. Write only review.md, and update permanent documentation only after validation passes and the orchestrator requests it.
 - If the developer timed out, validate the edits that are actually present and state which handoff artifacts or checks are missing. Do not wait indefinitely for a developer session that has already exceeded its window.

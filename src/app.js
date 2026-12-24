@@ -1,6 +1,6 @@
-import { applyCssConfig, createRuntimeConfig } from "./config/app-config.js?v=8";
+import { applyCssConfig, createRuntimeConfig } from "./config/app-config.js?v=17";
 import { loadCurriculum } from "./data/curriculum-loader.js?v=7";
-import { ConnectorManager } from "./connectors/connector-manager.js?v=8";
+import { ConnectorManager } from "./connectors/connector-manager.js?v=17";
 import { createOperationList } from "./components/operation-list.js?v=7";
 import { renderMindMap } from "./components/mind-map.js?v=7";
 import { getAppElements } from "./utils/dom.js?v=7";
