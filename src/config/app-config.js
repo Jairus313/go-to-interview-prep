@@ -4,7 +4,8 @@
  */
 export const appConfig = Object.freeze({
   layout: Object.freeze({
-    canvasMinWidth: 2240,
+    canvasMinWidth: 0,
+    canvasHorizontalPadding: 48,
     topicRowGap: 90,
     canvasVerticalPadding: 32,
     operationToArraysGap: 90,
@@ -38,6 +39,8 @@ export const appConfig = Object.freeze({
       curveRatio: 0.38,
       minimumCurve: 90,
       maximumCurve: 240,
+      minimumVerticalControlRatio: 0.08,
+      maximumVerticalControlRatio: 0.3,
     }),
   }),
 });

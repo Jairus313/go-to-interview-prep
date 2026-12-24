@@ -33,11 +33,41 @@ export class ConnectorManager {
   positionTopics() {
     const { canvas, rootNode, topicElements } = this.elements;
     if (!canvas || !rootNode || !topicElements) return;
-    const { arraysToRootGap: gap, topicRowGap, canvasVerticalPadding } = this.config.layout;
+    const {
+      arraysToRootGap: gap,
+      topicRowGap,
+      canvasVerticalPadding,
+      canvasHorizontalPadding,
+      operationToArraysGap,
+    } = this.config.layout;
     const topicWidgets = Object.values(topicElements).map(({ widget }) => widget);
     const topicHeight = Math.max(1, ...topicWidgets.map((widget) => widget.offsetHeight));
     const activeTopicId = this.elements.operationsLayer?.dataset.topicId;
     const activeSlot = this.config.layout.topicSlots[activeTopicId] || { rowOffset: 0 };
+    const activeSide = this.config.layout.topicSlots[activeTopicId]?.side;
+    const topicWidths = Object.entries(topicElements).reduce((widths, [topicId, { widget }]) => {
+      const side = this.config.layout.topicSlots[topicId]?.side || "left";
+      widths[side] = Math.max(widths[side], widget.offsetWidth);
+      return widths;
+    }, { left: 0, right: 0 });
+    const operationsLayer = this.elements.operationsLayer;
+    const operationVisible = operationsLayer?.classList.contains("is-visible")
+      && operationsLayer.childElementCount > 0;
+    const renderedOperationWidth = operationVisible
+      ? operationsLayer.offsetWidth
+      : 0;
+    const operationExtent = operationVisible
+      ? operationToArraysGap + renderedOperationWidth
+      : 0;
+    const leftExtent = topicWidths.left + gap + (activeSide === "left" ? operationExtent : 0);
+    const rightExtent = topicWidths.right + gap + (activeSide === "right" ? operationExtent : 0);
+    const rootWidth = rootNode.offsetWidth;
+    const viewportWidth = this.elements.canvasShell?.clientWidth || window.innerWidth;
+    const maximumBranchExtent = Math.max(leftExtent, rightExtent);
+    const requiredWidth = Math.max(
+      viewportWidth,
+      rootWidth + maximumBranchExtent * 2 + canvasHorizontalPadding * 2,
+    );
     const operationHeight = this.elements.operationsLayer?.classList.contains("is-visible")
       ? this.elements.operationsLayer.offsetHeight
       : 0;
@@ -51,7 +81,9 @@ export class ConnectorManager {
       minimumHeight,
       2 * (Math.max(maximumTopicExtent, maximumOperationExtent) + canvasVerticalPadding),
     );
+    canvas.style.minWidth = `${Math.ceil(requiredWidth)}px`;
     canvas.style.minHeight = String(requiredHeight) + "px";
+    this.positionRoot();
     const canvasRect = canvas.getBoundingClientRect();
     const rootRect = rootNode.getBoundingClientRect();
 
@@ -102,18 +134,10 @@ export class ConnectorManager {
     this.positionRoot();
     this.positionTopics();
 
-    const useLeaderLine = Boolean(window.LeaderLine);
     Object.entries(topicElements).forEach(([topicId, topicElement]) => {
       const slot = this.config.layout.topicSlots[topicId] || { side: "left", rowOffset: 0 };
       const anchor = topicElement.widget.classList.contains("is-expanded") ? topicElement.widget : topicElement.node;
-      if (useLeaderLine) {
-        const gravity = Math.round((slot.rowOffset || 0) * 24);
-        this.createRootLine(rootNode, anchor, slot.side === "right"
-          ? { startSocket: "right", endSocket: "left", startSocketGravity: [90, gravity], endSocketGravity: [-90, -gravity] }
-          : { startSocket: "left", endSocket: "right", startSocketGravity: [-90, gravity], endSocketGravity: [90, -gravity] });
-      } else {
-        this.createRootFallback(rootNode, anchor, slot.side, slot.rowOffset || 0, rootConnectors, canvas);
-      }
+      this.createRootConnector(rootNode, anchor, slot.side, slot.rowOffset || 0, rootConnectors, canvas);
     });
 
     if (!operationsLayer?.classList.contains("is-visible")) return;
@@ -146,7 +170,7 @@ export class ConnectorManager {
     });
   }
 
-  createRootFallback(rootNode, anchor, side, rowOffset, rootConnectors, canvas) {
+  createRootConnector(rootNode, anchor, side, rowOffset, rootConnectors, canvas) {
     if (!rootConnectors || !canvas) return;
     const canvasRect = canvas.getBoundingClientRect();
     const rootRect = rootNode.getBoundingClientRect();
@@ -156,12 +180,26 @@ export class ConnectorManager {
     const endX = (isRight ? anchorRect.left : anchorRect.right) - canvasRect.left;
     const startY = rootRect.top - canvasRect.top + rootRect.height / 2;
     const endY = anchorRect.top - canvasRect.top + anchorRect.height / 2;
-    const { curveRatio, minimumCurve, maximumCurve } = this.config.connectors.rootFallback;
+    const {
+      curveRatio,
+      minimumCurve,
+      maximumCurve,
+      minimumVerticalControlRatio,
+      maximumVerticalControlRatio,
+    } = this.config.connectors.rootFallback;
     const curve = Math.max(minimumCurve, Math.min(maximumCurve, Math.abs(endX - startX) * curveRatio));
+    const verticalDistance = Math.abs(endY - startY);
+    const verticalRange = Math.max(1, canvas.clientHeight * 0.45);
+    const verticalProgress = Math.min(1, verticalDistance / verticalRange);
+    const verticalControlRatio = minimumVerticalControlRatio
+      + (maximumVerticalControlRatio - minimumVerticalControlRatio) * verticalProgress;
+    const verticalDelta = endY - startY;
     const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
     const startControlX = startX + (isRight ? curve : -curve);
     const endControlX = endX + (isRight ? -curve : curve);
-    path.setAttribute("d", `M ${startX} ${startY} C ${startControlX} ${startY}, ${endControlX} ${endY}, ${endX} ${endY}`);
+    const startControlY = startY + verticalDelta * verticalControlRatio;
+    const endControlY = endY - verticalDelta * verticalControlRatio;
+    path.setAttribute("d", `M ${startX} ${startY} C ${startControlX} ${startControlY}, ${endControlX} ${endControlY}, ${endX} ${endY}`);
     path.setAttribute("marker-end", "url(#operationArrow)");
     path.dataset.rowOffset = String(rowOffset);
     rootConnectors.append(path);

@@ -1,6 +1,6 @@
 :root {
   color-scheme: light;
-  --canvas-min-width: 1840px;
+  --canvas-min-width: 0px;
   --operation-column-width: 280px;
   --operation-column-gap: 10px;
   --topic-row-gap: 90px;

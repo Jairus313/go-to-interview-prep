@@ -223,7 +223,13 @@ Connectors must update dynamically when nodes are repositioned.
 
 - Generate topic rows from centered offsets around zero for each side; never assume the first topic belongs on the root's horizontal row or hardcode a topic count.
 - Size canvas height from the largest centered row extent and any active operation column so top and bottom rows, connector endpoints and expanded content remain reachable.
+- Size the initial canvas width from the rendered root and collapsed topic cards only; add the outward operation-column extent only while the operation layer is visibly populated with rendered widgets. Do not reserve operation space on the first view.
+- When the active operation branch is asymmetric, size both canvas sides from the larger branch extent so the centered root never pushes the active operation column outside the canvas boundary.
 - Route each root-to-topic connector monotonically from the root edge to the matching topic edge so same-side branches preserve row order and do not cross widgets. Provide an SVG fallback when LeaderLine is unavailable.
+- When several LeaderLine branches leave the same root edge, use stable point anchors distributed across that edge; do not let every branch originate from one shared pixel or rely on gravity alone to create separation.
+- When the product requests a single shared root hub, use one SVG Bézier hub at the root edge for the multi-topic fan and distribute the control points evenly to the ordered widget endpoints; do not combine multiple point anchors with that shared-hub mode.
+- Use one shared hub and horizontal tangents for every branch in a root fan; let the ordered endpoint distance create the natural outer-row arcs without pinching the inner branches.
+- Keep outer root branches continuously curved by using bounded, distance-aware vertical control points; never allow a long straight segment between the shared hub and an outer widget.
 
 ## 6. Floating Revision Widgets
 
