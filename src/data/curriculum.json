@@ -398,6 +398,66 @@
           "complexity": "Time: O(1)\nAuxiliary space: O(1)"
         }
       ]
+    },
+    {
+      "id": "queue",
+      "title": "Queue",
+      "details": [
+        {
+          "id": "introduction",
+          "title": "Introduction",
+          "text": "A queue is a linear data structure that follows the First In, First Out (FIFO) principle. Elements are inserted at the rear and removed from the front."
+        },
+        {
+          "id": "types",
+          "title": "Types",
+          "text": "Simple Queue: Elements are inserted at the rear and removed from the front following FIFO.\nCircular Queue: The last storage position wraps around to the first position, allowing efficient reuse of available space.\nDouble-Ended Queue (Deque): Supports insertion and deletion at both ends.\nPriority Queue: Elements are removed according to their priority rather than strictly following FIFO."
+        }
+      ],
+      "operations": [
+        {
+          "id": "queue-enqueue",
+          "title": "Enqueue",
+          "summary": "Insert a new element at the rear of the queue.",
+          "code": "from collections import deque\n\n\nclass Queue:\n\tdef __init__(self):\n\t\tself.queue = deque()\n\n\tdef enqueue(self, data):\n\t\tself.queue.append(data)",
+          "complexity": "Time: O(1)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "queue-dequeue",
+          "title": "Dequeue",
+          "summary": "Remove and return the element at the front of the queue. Raise an exception if the queue is empty.",
+          "code": "from collections import deque\n\n\nclass Queue:\n\tdef __init__(self):\n\t\tself.queue = deque()\n\n\tdef dequeue(self):\n\t\tif not self.queue:\n\t\t\traise IndexError(\"Empty queue\")\n\n\t\treturn self.queue.popleft()",
+          "complexity": "Time: O(1)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "queue-peek-front",
+          "title": "Peek · Front",
+          "summary": "Return the element at the front of the queue without removing it.",
+          "code": "from collections import deque\n\n\nclass Queue:\n\tdef __init__(self):\n\t\tself.queue = deque()\n\n\tdef peek_front(self):\n\t\tif not self.queue:\n\t\t\traise IndexError(\"Empty queue\")\n\n\t\treturn self.queue[0]",
+          "complexity": "Time: O(1)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "queue-peek-rear",
+          "title": "Peek · Rear",
+          "summary": "Return the element at the rear of the queue without removing it.",
+          "code": "from collections import deque\n\n\nclass Queue:\n\tdef __init__(self):\n\t\tself.queue = deque()\n\n\tdef peek_rear(self):\n\t\tif not self.queue:\n\t\t\traise IndexError(\"Empty queue\")\n\n\t\treturn self.queue[-1]",
+          "complexity": "Time: O(1)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "queue-is-empty",
+          "title": "Is Empty",
+          "summary": "Determine whether the queue contains any elements.",
+          "code": "from collections import deque\n\n\nclass Queue:\n\tdef __init__(self):\n\t\tself.queue = deque()\n\n\tdef is_empty(self):\n\t\treturn len(self.queue) == 0",
+          "complexity": "Time: O(1)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "queue-size",
+          "title": "Size",
+          "summary": "Return the total number of elements currently stored in the queue.",
+          "code": "from collections import deque\n\n\nclass Queue:\n\tdef __init__(self):\n\t\tself.queue = deque()\n\n\tdef size(self):\n\t\treturn len(self.queue)",
+          "complexity": "Time: O(1)\nAuxiliary space: O(1)"
+        }
+      ]
     }
   ]
 }

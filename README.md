@@ -60,6 +60,10 @@ python3 -m http.server 8000
 
 Open `http://localhost:8000/` on desktop and at a narrow viewport such as 390 × 480. Check the following:
 
-- Expand Arrays, open an operation, then switch to Stack. The Arrays details and arrows should close. With the current four topics, Stack sits on the right below Doubly Linked List. It should show only Introduction and Types, with five operations branching to the right: Push, Pop, Peek, Is Empty, and Size.
+- Check the five topics around the root: Arrays, Linked List, and Doubly Linked List on the left (slots 0, 1, and 2), and Stack and Queue on the right (slots 0 and 1).
+- Expand Arrays, open an operation, then switch to Stack. The Arrays details and arrows should close. Stack should show only Introduction and Types, with five operations branching to the right: Push, Pop, Peek, Is Empty, and Size.
 - Open Push, then activate Pop with Enter or Space. Only Pop should remain expanded. Scroll through its Python code and complexity without moving the canvas.
+- Switch to Queue. Check that only Introduction and Types appear in the card and six arrows lead right to Enqueue, Dequeue, Peek · Front, Peek · Rear, Is Empty, and Size, in that order.
+- Open each Queue operation. Check for a standalone `Queue` class using `collections.deque`, followed by O(1) time and O(1) auxiliary space. Enqueue adds at the rear; Dequeue removes from the front. Both peeks leave the queue unchanged. Dequeue and both peeks raise `IndexError` on an empty queue. Is Empty returns a boolean and Size returns the count.
+- With Queue’s Size open, switch to Stack and back to Queue. Neither topic should retain an expanded operation or the other topic’s arrows.
 - Switch to Linked List, then Doubly Linked List, then back to Stack. Each topic should open with its operations collapsed. Resize and scroll to check that the root stays centered in the canvas, widgets remain separated, and arrows stay attached.
