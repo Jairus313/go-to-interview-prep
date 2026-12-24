@@ -458,6 +458,80 @@
           "complexity": "Time: O(1)\nAuxiliary space: O(1)"
         }
       ]
+    },
+    {
+      "id": "deque",
+      "title": "Deque",
+      "details": [
+        {
+          "id": "introduction",
+          "title": "Introduction",
+          "text": "A Double-Ended Queue (Deque) supports insertion, removal and inspection at both ends. The front is the left end and the rear is the right end."
+        },
+        {
+          "id": "types",
+          "title": "Types",
+          "text": "Unrestricted Deque: Insert and remove elements at either end.\nInput-Restricted Deque: Insert elements at one designated end and remove them from either end.\nOutput-Restricted Deque: Insert elements at either end and remove them from one designated end."
+        }
+      ],
+      "operations": [
+        {
+          "id": "deque-append-front",
+          "title": "Append · Front",
+          "summary": "Insert data at the front of the deque and return None. The deque is mutated.",
+          "code": "from collections import deque\n\n\nclass Deque:\n\tdef __init__(self):\n\t\tself.items = deque()\n\n\tdef append_front(self, data):\n\t\tself.items.appendleft(data)\n\t\treturn None",
+          "complexity": "Time: O(1)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "deque-append-rear",
+          "title": "Append · Rear",
+          "summary": "Insert data at the rear of the deque and return None. The deque is mutated.",
+          "code": "from collections import deque\n\n\nclass Deque:\n\tdef __init__(self):\n\t\tself.items = deque()\n\n\tdef append_rear(self, data):\n\t\tself.items.append(data)\n\t\treturn None",
+          "complexity": "Time: O(1)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "deque-pop-front",
+          "title": "Pop · Front",
+          "summary": "Remove and return the front element. Raise IndexError when the deque is empty.",
+          "code": "from collections import deque\n\n\nclass Deque:\n\tdef __init__(self):\n\t\tself.items = deque()\n\n\tdef pop_front(self):\n\t\tif not self.items:\n\t\t\traise IndexError(\"Empty deque\")\n\n\t\treturn self.items.popleft()",
+          "complexity": "Time: O(1)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "deque-pop-rear",
+          "title": "Pop · Rear",
+          "summary": "Remove and return the rear element. Raise IndexError when the deque is empty.",
+          "code": "from collections import deque\n\n\nclass Deque:\n\tdef __init__(self):\n\t\tself.items = deque()\n\n\tdef pop_rear(self):\n\t\tif not self.items:\n\t\t\traise IndexError(\"Empty deque\")\n\n\t\treturn self.items.pop()",
+          "complexity": "Time: O(1)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "deque-peek-front",
+          "title": "Peek · Front",
+          "summary": "Return the front element without mutation. Raise IndexError when the deque is empty.",
+          "code": "from collections import deque\n\n\nclass Deque:\n\tdef __init__(self):\n\t\tself.items = deque()\n\n\tdef peek_front(self):\n\t\tif not self.items:\n\t\t\traise IndexError(\"Empty deque\")\n\n\t\treturn self.items[0]",
+          "complexity": "Time: O(1)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "deque-peek-rear",
+          "title": "Peek · Rear",
+          "summary": "Return the rear element without mutation. Raise IndexError when the deque is empty.",
+          "code": "from collections import deque\n\n\nclass Deque:\n\tdef __init__(self):\n\t\tself.items = deque()\n\n\tdef peek_rear(self):\n\t\tif not self.items:\n\t\t\traise IndexError(\"Empty deque\")\n\n\t\treturn self.items[-1]",
+          "complexity": "Time: O(1)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "deque-is-empty",
+          "title": "Is Empty",
+          "summary": "Return whether the deque contains no elements without mutation.",
+          "code": "from collections import deque\n\n\nclass Deque:\n\tdef __init__(self):\n\t\tself.items = deque()\n\n\tdef is_empty(self):\n\t\treturn len(self.items) == 0",
+          "complexity": "Time: O(1)\nAuxiliary space: O(1)"
+        },
+        {
+          "id": "deque-size",
+          "title": "Size",
+          "summary": "Return the number of elements in the deque without mutation.",
+          "code": "from collections import deque\n\n\nclass Deque:\n\tdef __init__(self):\n\t\tself.items = deque()\n\n\tdef size(self):\n\t\treturn len(self.items)",
+          "complexity": "Time: O(1)\nAuxiliary space: O(1)"
+        }
+      ]
     }
   ]
 }
