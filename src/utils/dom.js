@@ -17,6 +17,7 @@ export function getAppElements(documentRef = document) {
     operationsLayer: documentRef.querySelector("#operationsLayer"),
     widgetsLayer: documentRef.querySelector("#revisionWidgets"),
     connectorLayer: documentRef.querySelector("#connectorLayer"),
+    rootConnectors: documentRef.querySelector("#rootConnectors"),
     operationConnectors: documentRef.querySelector("#operationConnectors"),
   });
 }

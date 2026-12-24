@@ -5,6 +5,8 @@
 export const appConfig = Object.freeze({
   layout: Object.freeze({
     canvasMinWidth: 2240,
+    topicRowGap: 90,
+    canvasVerticalPadding: 32,
     operationToArraysGap: 90,
     arraysToRootGap: 90,
     operationColumnWidth: 280,
@@ -32,16 +34,31 @@ export const appConfig = Object.freeze({
       minimumCurve: 70,
       maximumCurve: 180,
     }),
+    rootFallback: Object.freeze({
+      curveRatio: 0.38,
+      minimumCurve: 90,
+      maximumCurve: 240,
+    }),
   }),
 });
 
+function centeredRowOffsets(count) {
+  const center = (count - 1) / 2;
+  return Array.from({ length: count }, (_, index) => index - center);
+}
+
 export function createRuntimeConfig(topics) {
   const leftCount = Math.ceil(topics.length / 2);
+  const rightCount = topics.length - leftCount;
+  const leftOffsets = centeredRowOffsets(leftCount);
+  const rightOffsets = centeredRowOffsets(rightCount);
   const topicSlots = Object.fromEntries(topics.map((topic, index) => {
     const isLeft = index < leftCount;
+    const rowIndex = isLeft ? index : index - leftCount;
     return [topic.id, Object.freeze({
       side: isLeft ? "left" : "right",
-      slot: isLeft ? index : index - leftCount,
+      row: rowIndex,
+      rowOffset: isLeft ? leftOffsets[rowIndex] : rightOffsets[rowIndex],
     })];
   }));
 

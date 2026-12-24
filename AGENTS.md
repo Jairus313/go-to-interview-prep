@@ -150,6 +150,7 @@ DSA
 - Let the canvas grow when the viewport is too narrow to preserve widget spacing; use scrolling rather than pushing widgets into each other or clipping them.
 - Reposition the map and its connectors when the viewport changes so content is not clipped at responsive widths.
 - Keep the "Data Structures and Algorithms" root widget centered in the canvas at all viewport sizes.
+- Distribute topic widgets in symmetric rows around the centered root: calculate row offsets around zero for each branch side instead of stacking every topic below the root. Keep the layout generic for odd and even topic counts.
 - Expand the canvas to the minimum width required by the fixed operation, topic, and root spacing before allowing horizontal scrolling.
 - Size the canvas in both dimensions from the rendered topic cards and active operation column; the canvas must contain every widget, connector endpoint and expanded operation before scrolling is offered.
 
@@ -213,9 +214,16 @@ Connectors must update dynamically when nodes are repositioned.
 - Reposition connectors on resize and after branches expand or collapse.
 - Reposition all connectors during canvas and window scrolling so they remain attached to widget edges.
 - Connector paths must terminate at widget edges and must not overlap widget content.
+- Give same-side root connectors distinct stable routes or socket gravity so they do not overlap unnecessarily; keep connector routing independent from widget placement and provide a non-LeaderLine fallback when needed.
 - Keep the operation fan’s shared hub centered on the left edge of the Arrays card; do not draw a visible trunk outside the card.
 - Use smooth, symmetric SVG Bézier curves from the shared Arrays-edge hub to the operation blocks, with arrowheads at the operation destinations.
 - Preserve connector geometry while widgets remain fixed; allow the canvas to grow or scroll instead of shifting nodes to make room.
+
+### Layout and connector invariants
+
+- Generate topic rows from centered offsets around zero for each side; never assume the first topic belongs on the root's horizontal row or hardcode a topic count.
+- Size canvas height from the largest centered row extent and any active operation column so top and bottom rows, connector endpoints and expanded content remain reachable.
+- Route each root-to-topic connector monotonically from the root edge to the matching topic edge so same-side branches preserve row order and do not cross widgets. Provide an SVG fallback when LeaderLine is unavailable.
 
 ## 6. Floating Revision Widgets
 
@@ -436,6 +444,7 @@ Do not assume a specific frontend framework. Inspect the existing repository bef
 - Use CSS custom properties in `styles.css` for values supplied by the centralized layout configuration.
 - Do not reintroduce a root-level monolithic `app.js` or duplicate the same logic across modules.
 - Preserve the current interaction contract during refactors: Arrays expands in place, operations expand in place, only one operation is open at a time, and connectors remain attached after resize or scroll.
+- When changing a module loaded with a query-string cache key, bump that module's version in its import/reference so the browser cannot keep running stale layout or connector code.
 - Run the app through a local static server during development; direct `file://` loading cannot fetch the canonical JSON in Chrome.
 
 ## 12. State Management
